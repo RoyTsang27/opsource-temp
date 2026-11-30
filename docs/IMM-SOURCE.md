@@ -6,11 +6,38 @@ created on 2026-11-20. It retains ImmortalWrt's distribution defaults,
 package sources, feeds, device definitions and license notices. Its source
 history is separate from the OpenWrt-based
 [`op-source` reference](https://github.com/tdsafgen1888asd/op-source/tree/main).
-The destination repository is [`RoyTsang27/op-source`](https://github.com/RoyTsang27/op-source).
+The branch was first published in [`RoyTsang27/op-source`](https://github.com/RoyTsang27/op-source/tree/imm).
+The 6.18.66 update is published in [`RoyTsang27/opsource-temp`](https://github.com/RoyTsang27/opsource-temp/tree/imm).
+
+## Linux 6.18.66 update, 2026-11-30
+
+Linux 6.18.66 includes fixes for MediaTek flow offload and WED ring
+management, Airoha EN7581 thermal interrupt ordering, and transport header
+handling after flowtable encapsulation is removed.
+[Linux 6.18.66 changelog](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.66).
+
+- Drop the four MediaTek WED backports for ring setup, reset and cleanup,
+  and the EN7581 thermal IRQ backport. The stable kernel includes those fixes.
+- Refresh the MediaTek PPE patches so clearing a stale flow preserves flows
+  in other slots of the same hardware hash bucket.
+- Refresh the Airoha patches so the driver registers thermal zones before
+  requesting the EN7581 interrupt and continues to support the second CPU sensor.
+- Refresh the compiler header and GPT patches to retain the stable CFI guard
+  and reject partition entries with a start sector past their end sector.
+
+The kernel selector uses the published SHA256 of `linux-6.18.66.tar.xz`.
+
+```text
+ec20b4abccab56c0656ae93aa869d650b3436edb6a88cf557b66fb44911811a9
+```
+
+Local patch checks use the verified 6.18.64 archive plus the two official
+incremental patches through 6.18.66. The validation record lists the input
+checksums, patch results and scope. [6.18.66 validation](validation/imm-kernel-6.18.66.json).
 
 ## Linux 6.18.65 update, 2026-11-24
 
-The current kernel is **Linux 6.18.65**. The generic kernel selector uses
+This update selected **Linux 6.18.65**. The generic kernel selector used
 the official `linux-6.18.65.tar.xz` archive SHA256 from the
 [kernel.org checksum list](https://cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc):
 
@@ -99,7 +126,7 @@ Use a supported Linux build host with a case-sensitive filesystem and
 the dependencies listed in the upstream README.
 
 ```sh
-git clone --branch imm --single-branch https://github.com/RoyTsang27/op-source.git op-source-imm
+git clone --branch imm --single-branch https://github.com/RoyTsang27/opsource-temp.git op-source-imm
 cd op-source-imm
 ./scripts/feeds update -a
 ./scripts/feeds install -a
@@ -123,7 +150,7 @@ make -j2 V=s
 
 ## Validation
 
-See [the current validation record](validation/imm-kernel-6.18.65.json) for the
+See [the current validation record](validation/imm-kernel-6.18.66.json) for the
 kernel-source checksums, per-platform kernel patch results and wireless
 checks. The [initial 6.18.64 record](validation/imm-kernel-6.18.64.json)
 records the branch's creation. Patches are applied in build-system order

@@ -104,8 +104,8 @@ Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
  	struct device_node *chip_scu_np;
  	struct device *dev = &pdev->dev;
  	void __iomem *base;
--	int irq, ret;
-+	int i, irq, ret;
+-	int ret;
++	int i, ret;
  
  	base = devm_platform_ioremap_resource(pdev, 0);
  	if (IS_ERR(base))

@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-30",
+  "repository": "RoyTsang27/opsource-temp",
+  "branch": "imm",
+  "baseline_commit": "68ce57ad1d601deb8f61590a5b0429c94d391c78",
+  "kernel": {
+    "version": "6.18.66",
+    "previous": "6.18.65",
+    "archive_sha256": "ec20b4abccab56c0656ae93aa869d650b3436edb6a88cf557b66fb44911811a9",
+    "archive_checksum_source": "https://cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc",
+    "full_archive_downloaded_for_local_checks": false,
+    "changelog_sha256": "5f7cc688fd1f27e2213b5a4e6332e4171af7f5a73b843e150e99d61301b7951a",
+    "source_preparation": {
+      "method": "Verified Linux 6.18.64 archive plus verified official incremental patches through 6.18.66",
+      "baseline_archive": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.64.tar.xz",
+      "baseline_archive_sha256": "020d45510c539972e6f14c5c71566878d3b7ef56fb082b3e09134f2ebaade562",
+      "incremental_patches": {
+        "https://cdn.kernel.org/pub/linux/kernel/v6.x/incr/patch-6.18.64-65.xz": "e2e3f71c6931b4fb7375c8fd42b5e8b140345a46ba2c27af93cf8b8481cc4524",
+        "https://cdn.kernel.org/pub/linux/kernel/v6.x/incr/patch-6.18.65-66.xz": "4339f9954239599460b99961d874a44a9dc7f1c4ff8e6d02863829267429c468"
+      },
+      "checksum_source": "https://cdn.kernel.org/pub/linux/kernel/v6.x/incr/sha256sums.asc",
+      "incremental_fuzz": 0,
+      "incremental_rejects": 0,
+      "extracted_original_files": 5805,
+      "prepared_makefile_version": "6.18.66"
+    }
+  },
+  "kernel_patches": {
+    "stacks": 46,
+    "fuzz": 0,
+    "rejects": 0,
+    "selection": "Generic stack plus all 45 targets selecting 6.18",
+    "method": "GNU patch 2.8.1 applied the backport, pending, hack and platform stacks after generic and platform source overlays.",
+    "patch_applications": 28797,
+    "targets": {
+      "airoha": 736,
+      "apm821xx": 581,
+      "armsr": 576,
+      "at91": 573,
+      "ath79": 609,
+      "bcm27xx": 1466,
+      "bcm47xx": 588,
+      "bcm4908": 576,
+      "bcm53xx": 620,
+      "bmips": 587,
+      "d1": 575,
+      "econet": 634,
+      "gemini": 591,
+      "generic": 573,
+      "imx": 582,
+      "ipq40xx": 598,
+      "ipq806x": 599,
+      "ixp4xx": 576,
+      "kirkwood": 596,
+      "lantiq": 594,
+      "layerscape": 585,
+      "loongarch64": 573,
+      "malta": 573,
+      "mediatek": 717,
+      "microchipsw": 598,
+      "mpc85xx": 596,
+      "mvebu": 616,
+      "mxs": 573,
+      "octeon": 588,
+      "omap": 574,
+      "pistachio": 586,
+      "qoriq": 574,
+      "qualcommax": 671,
+      "qualcommbe": 645,
+      "ramips": 619,
+      "realtek": 691,
+      "rockchip": 868,
+      "sifiveu": 574,
+      "siflower": 589,
+      "starfive": 629,
+      "stm32": 576,
+      "sunxi": 652,
+      "tegra": 574,
+      "uml": 574,
+      "x86": 577,
+      "zynq": 575
+    }
+  },
+  "removed_backports": [
+    "target/linux/airoha/patches-6.18/402-08-v7.4-thermal-drivers-airoha-Request-the-EN7581-IRQ-after-zone-registration.patch",
+    "target/linux/generic/pending-6.18/793-01-net-ethernet-mtk_wed-skip-ring-reset-in-wdma_tx_ring.patch",
+    "target/linux/generic/pending-6.18/793-02-net-ethernet-mtk_wed-fix-reset-condition-for-rx-wdma.patch",
+    "target/linux/generic/pending-6.18/793-03-net-ethernet-mtk_wed-free-up-rings-during-detach.patch",
+    "target/linux/generic/pending-6.18/793-04-net-ethernet-mtk_wed-setup-WDMA_RING_TX-0-for-non-DB.patch"
+  ],
+  "mac80211": {
+    "kernel": "6.18.66",
+    "backports": "7.2",
+    "sha256": "6ec76a4cb0988b5382b2fc5053610a56ada90b8ef6a5a4f2807cd433badb9454",
+    "patches": 324,
+    "fuzz": 0,
+    "rejects": 0,
+    "socket_wrapper_syntax_probes": [
+      "aarch64-linux-gnu",
+      "mipsel-linux-gnu"
+    ],
+    "scope": "Patch applicability and focused wrapper syntax; no full driver compilation."
+  },
+  "focused_checks": {
+    "gpt_partition_validation": "Extracted function compiled and passed ordinary, single-sector, reversed, out-of-range and unused entry cases.",
+    "mediatek_ppe": "Extracted loop compiled and preserved a different bound slot in the same bucket with both priority outcomes, while clearing stale entries in the selected slot.",
+    "airoha_thermal": "Inspection of patched source confirmed zone registration before IRQ request, IRQ request before interrupt enable and retention of EN7581 CPU sensor support.",
+    "compiler_header": "Inspection confirmed the CFI module exclusion and kernel-only rwonce include coexist."
+  },
+  "limits": [
+    "Focused checks use extracted source and minimal stubs.",
+    "Full kernel and firmware builds and hardware boot were not performed."
+  ]
+}
