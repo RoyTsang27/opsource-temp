@@ -171,6 +171,10 @@ skd840n_unpack_image() { # image, temporary directory
 }
 
 platform_check_image() {
+	[ "$(board_name)" = "skyworth,sk-d840n" ] || {
+		v "Firmware upgrade is unavailable for $(board_name)"
+		return 74
+	}
 	[ "$#" -eq 1 ] || return 1
 	local dir rc=0
 	dir=$(mktemp -d) || return 1
@@ -180,6 +184,7 @@ platform_check_image() {
 }
 
 platform_do_upgrade() {
+	[ "$(board_name)" = "skyworth,sk-d840n" ] || return 1
 	local file="$1" dir sub conf_tar
 	dir=$(mktemp -d) || return 1
 	# Revalidate before any write, even when preflight was bypassed or the

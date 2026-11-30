@@ -44,16 +44,33 @@ def check_config(name, path):
     required = [
         'CONFIG_TARGET_' + entry['target'] + '=y',
         'CONFIG_TARGET_' + entry['target'] + '_' + entry['subtarget'] + '=y',
-        'CONFIG_TARGET_ROOTFS_JFFS2=y' if name == 'sk-d840n' else 'CONFIG_TARGET_ROOTFS_SQUASHFS=y',
         'CONFIG_SIGN_FIRMWARE=y',
         'CONFIG_DOWNLOAD_CHECK_CERTIFICATE=y',
         'CONFIG_USE_APK=y',
     ]
-    if name == 'sk-d840n':
-        required += ['CONFIG_KERNEL_CC_OPTIMIZE_FOR_SIZE=y',
-                     'CONFIG_PACKAGE_sk-layout-check=y', 'CONFIG_PACKAGE_luci-ssl-openssl=y']
+    if 'kernel_source' in entry:
         if not any(re.fullmatch(r'CONFIG_EXTERNAL_KERNEL_TREE="[^"]+"', s) for s in settings):
-            raise ValueError('SK-D840N requires the prepared external ZX279133 kernel')
+            raise ValueError(entry['name'] + ' requires the prepared external ZX279133 kernel')
+    else:
+        required.append('CONFIG_TARGET_ROOTFS_SQUASHFS=y')
+
+    if name == 'sg350h':
+        required += [
+            'CONFIG_ZTE_SG350H_INITRAMFS=y', 'CONFIG_TARGET_ROOTFS_INITRAMFS=y',
+            'CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE=y', 'CONFIG_TARGET_INITRAMFS_COMPRESSION_GZIP=y',
+            'CONFIG_PACKAGE_sg350h-npu-firmware=y', 'CONFIG_PACKAGE_kmod-gpio-button-hotplug=y',
+            'CONFIG_PACKAGE_kmod-phy-maxlinear=y', 'CONFIG_PACKAGE_kmod-usb-storage=y',
+            'CONFIG_PACKAGE_kmod-usb-storage-uas=y', 'CONFIG_PACKAGE_kmod-scsi-core=y',
+            'CONFIG_PACKAGE_kmod-usb-core=y', 'CONFIG_PACKAGE_block-mount=y',
+            'CONFIG_PACKAGE_kmod-loop=y', 'CONFIG_PACKAGE_kmod-fs-ext4=y',
+            'CONFIG_PACKAGE_kmod-fs-vfat=y',
+        ]
+        if any(s.startswith('CONFIG_TARGET_ROOTFS_') and s.endswith('=y')
+               and s not in required for s in settings):
+            raise ValueError('SG350H requires RAM boot with filesystem images and archives disabled')
+    elif name == 'sk-d840n':
+        required += ['CONFIG_TARGET_ROOTFS_JFFS2=y', 'CONFIG_KERNEL_CC_OPTIMIZE_FOR_SIZE=y',
+                     'CONFIG_PACKAGE_sk-layout-check=y', 'CONFIG_PACKAGE_luci-ssl-openssl=y']
         if {'CONFIG_TARGET_ROOTFS_SQUASHFS=y', 'CONFIG_TARGET_ROOTFS_INITRAMFS=y',
             'CONFIG_TARGET_ROOTFS_TARGZ=y'} & settings:
             raise ValueError('SK-D840N requires the native241 JFFS2 flash image')
@@ -168,6 +185,23 @@ def check_sk_d840n_image(image, rootfs, version):
                 raise ValueError('SK-D840N sysupgrade root differs from the standalone JFFS2 image')
 
 
+def check_sg350h_fit(path):
+    def properties(kind, *pairs):
+        return subprocess.check_output(['fdtget', '-t', kind, str(path), *pairs],
+                                       text=True).splitlines()
+
+    config = '/configurations/conf@00080002'
+    kernel = '/images/kernel-1'
+    layout = properties('s', '/configurations', 'default', config, 'kernel',
+                        config, 'ramdisk', config, 'fdt', kernel, 'arch', kernel, 'compression')
+    if layout != ['conf@00080002', 'kernel-1', 'initrd-1', 'fdt-1', 'arm64', 'gzip']:
+        raise ValueError('SG350H FIT has unexpected configuration or kernel properties')
+    if properties('x', kernel, 'load', kernel, 'entry') != ['80200000', '80200000']:
+        raise ValueError('SG350H FIT has unexpected kernel load or entry address')
+    if properties('s', '/images/initrd-1', 'type', '/images/fdt-1', 'type') != ['ramdisk', 'flat_dt']:
+        raise ValueError('SG350H FIT must include a separate ramdisk and board DTB')
+
+
 def check_images(name, directory):
     entry = device(name)
     output = Path(directory)
@@ -181,7 +215,12 @@ def check_images(name, directory):
     if set(profiles) != {entry['profile']}:
         raise ValueError('Firmware output must contain exactly the selected profile')
     images = profiles[entry['profile']].get('images', [])
-    if not any(image.get('type') == 'sysupgrade' for image in images):
+    if name == 'sg350h':
+        if (len(images) != 1 or images[0].get('type') != 'kernel'
+                or images[0].get('filesystem') != 'initramfs'
+                or not images[0]['name'].endswith('-star_sg350h-initramfs.itb')):
+            raise ValueError('SG350H requires one initramfs FIT image')
+    elif not any(image.get('type') == 'sysupgrade' for image in images):
         raise ValueError('No sysupgrade image was produced; check image size in the build log')
     if entry.get('factory_image') and not any(image.get('type') == 'factory' for image in images):
         raise ValueError('No factory image was produced; check image size in the build log')
@@ -195,7 +234,9 @@ def check_images(name, directory):
             actual = hashlib.file_digest(stream, 'sha256').hexdigest()
         if actual != image['sha256']:
             raise ValueError('Firmware image checksum mismatch: ' + image['name'])
-    if name == 'sk-d840n':
+    if name == 'sg350h':
+        check_sg350h_fit(output / images[0]['name'])
+    elif name == 'sk-d840n':
         if sorted(image['type'] for image in images) != ['rootfs', 'sysupgrade']:
             raise ValueError('SK-D840N requires one JFFS2 root and one sysupgrade image')
         paths = {image['type']: output / image['name'] for image in images}
@@ -210,7 +251,7 @@ def configure(name):
     text = (ROOT / 'configs/devices/common.config').read_text() + '\n' + profile.read_text()
     if 'kernel_source' in entry:
         kernel = subprocess.check_output(
-            [sys.executable, str(ROOT / 'scripts/prepare-sk-d840n-kernel.py')], text=True
+            [sys.executable, str(ROOT / 'scripts/prepare-sk-d840n-kernel.py'), name], text=True
         ).strip()
         # Override the shared SquashFS default and point Kconfig at the pinned tree.
         text = text.replace('CONFIG_TARGET_ROOTFS_SQUASHFS=y\n', '')

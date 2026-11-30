@@ -51,6 +51,7 @@ on:
           - xg-040g-md-tcboot
           - xg-140g-tf-tcboot
           - sk-d840n
+          - sg350h
 
 permissions:
   contents: read
@@ -151,14 +152,16 @@ jobs:
           test -f "$output/profiles.json"
           python3 scripts/device-build.py check-config "$DEVICE"
           python3 scripts/device-build.py check-images "$DEVICE" "$output"
-          bash scripts/verify-release.sh "$output"
+          if [ "$DEVICE" != sg350h ]; then
+            bash scripts/verify-release.sh "$output"
+          fi
           cp feeds.conf.release "$output/feeds.conf.release"
           cp config/device-build.json "$output/device-build.json"
           cp logs/resolved.config "$output/build.config"
           printf '%s\n' "$GITHUB_SHA" > "$output/source-commit.txt"
-          if [ "$DEVICE" = sk-d840n ]; then
+          if [ "$TARGET" = zte ]; then
             kernel_tree=$(sed -n 's/^CONFIG_EXTERNAL_KERNEL_TREE="\(.*\)"$/\1/p' .config)
-            cp "$kernel_tree/sk-d840n-kernel-provenance.json" "$output/kernel-provenance.json"
+            cp "$kernel_tree/$DEVICE-kernel-provenance.json" "$output/kernel-provenance.json"
           fi
           mkdir -p artifacts
           tar --zstd -cf "artifacts/op-source-$DEVICE-linux-$KERNEL.tar.zst" -C "$output" .

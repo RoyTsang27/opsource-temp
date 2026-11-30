@@ -9,6 +9,7 @@ import subprocess
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +39,12 @@ class SelectionTests(unittest.TestCase):
 
     def test_device_sources_and_presets_exist(self):
         builder.check_source()
+
+    def test_sg350h_matrix_uses_the_pinned_kernel(self):
+        self.assertEqual(builder.matrix('sg350h')['include'], [{
+            'device': 'sg350h', 'target': 'zte', 'subtarget': 'zx279133',
+            'profile': 'star_sg350h', 'kernel': '6.18.60',
+        }])
 
     def resolved_config(self):
         return '\n'.join([
@@ -109,6 +116,26 @@ class ImageTests(unittest.TestCase):
 
     def write_info(self):
         (self.output / 'profiles.json').write_text(json.dumps(self.info))
+
+    def test_sg350h_requires_a_ram_boot_fit(self):
+        fit = self.output / 'openwrt-zte-zx279133-star_sg350h-initramfs.itb'
+        fit.write_bytes(b'FIT fixture')
+        image = {
+            'type': 'kernel', 'filesystem': 'initramfs', 'name': fit.name,
+            'size': fit.stat().st_size, 'sha256': hashlib.sha256(fit.read_bytes()).hexdigest(),
+        }
+        self.info = {
+            'target': 'zte/zx279133', 'linux_kernel': {'version': '6.18.60'},
+            'profiles': {'star_sg350h': {'images': [image]}},
+        }
+        self.write_info()
+        with patch.object(builder, 'check_sg350h_fit') as check_fit:
+            builder.check_images('sg350h', self.output)
+            check_fit.assert_called_once_with(fit)
+        image['type'] = 'sysupgrade'
+        self.write_info()
+        with self.assertRaisesRegex(ValueError, 'requires one initramfs FIT'):
+            builder.check_images('sg350h', self.output)
 
     def test_complete_correct_image_is_accepted(self):
         self.write_info()

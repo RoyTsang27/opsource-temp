@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config ZTE_SG350H_INITRAMFS
+	def_bool TARGET_zte_zx279133_DEVICE_star_sg350h
+	select USES_INITRAMFS
+	select USES_SEPARATE_INITRAMFS

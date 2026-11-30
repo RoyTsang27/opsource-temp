@@ -108,6 +108,56 @@ uses. The board port documents the compatible bootloader, first installation,
 and recovery procedures. The device manifest pins the board and kernel source
 commits used here.
 
+## STAR SG350H
+
+Select **ZTE SoCs → ZX279133 → STAR SG350H** in single-device mode in
+`make menuconfig`, or choose `sg350h` in the **OpenWrt Device Build** workflow.
+The profile defaults to a separate gzip initramfs, the SG350H PPU firmware,
+GPIO button hotplug, and USB storage and UAS with their USB/SCSI dependencies.
+It also selects block tools, loop devices, ext4 and VFAT for removable media.
+The ZX279133 kernel config supplies serial, clocks, GPIO, pinctrl, PWM,
+watchdog, and the USB xHCI host driver.
+
+On a Linux build host, install the pinned feeds and `device-tree-compiler`.
+The configurator prepares the pinned Linux 6.18.60 tree before resolving
+the profile and its kernel dependencies.
+
+```sh
+python3 scripts/device-build.py configure sg350h
+make -j"$(nproc)"
+python3 scripts/device-build.py check-images sg350h bin/targets/zte/zx279133
+```
+
+The source build produces `*-star_sg350h-initramfs.itb` for serial bring-up.
+It uses `conf@00080002` with kernel load and entry at `0x80200000` and
+installs the SG350H PPU firmware to `/lib/firmware/zte/zx279133/mcode_intel.bin`.
+The source profile leaves NAND, Ethernet and PON disabled and rejects
+sysupgrade.
+
+ZWRT's SG350H profile is on Linux 7.3. The board DTS identifies a MaxLinear
+GPY211C, so this profile selects OpenWrt's `kmod-phy-maxlinear` for that PHY.
+Ethernet still needs the board's direct-port datapath. ZWRT's native PON,
+NPU offload, hardware crypto and dual-NAND image support depend on its
+kernel patches and board-specific userspace and flash integration.
+[ZWRT board DTS](https://github.com/fxfall/ZWRT/blob/2bd455ae2e792ed7a202d88676479e1860d759ab/target/linux/zte/files/arch/arm64/boot/dts/zte/zx279133-star-sg350h.dts)
+[ZWRT ONU profiles](https://github.com/fxfall/ZWRT/blob/2bd455ae2e792ed7a202d88676479e1860d759ab/target/linux/zte/image/pon-onus.mk)
+[ZWRT kernel patches](https://github.com/fxfall/ZWRT/tree/2bd455ae2e792ed7a202d88676479e1860d759ab/target/linux/zte/patches-7.3)
+
+For the original SG350H NPU, direct Ethernet, PON and offload stack, build
+the donor RAM FIT using the untouched SG350H 1.0.0 ZIP or initramfs ITB.
+It preserves the donor kernel, DTB, microcode and ABI-matched modules.
+
+```sh
+make -f target/linux/zte/image/sg350h-npu-donor.mk sg350h-npu-initramfs \
+    DONOR="/path/to/SG350H 1.0.0.zip"
+```
+
+The donor target verifies the input FIT checksum and writes
+`bin/targets/zte/zx279133/star_sg350h-npu-donor-initramfs.itb`. Pass
+`OVERLAY=/path/to/files` to add or replace eligible files in the ramdisk,
+or `OUTPUT=/path/to/image.itb` to override the output path. Without an
+overlay, the output matches the donor FIT byte for byte.
+
 ## Linux 6.18.55 to 6.18.56
 
 The official source snapshot selects Linux 6.18.55 for MediaTek and Ralink.

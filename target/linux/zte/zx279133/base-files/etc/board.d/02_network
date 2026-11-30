@@ -5,6 +5,9 @@
 board_config_update
 
 case "$(board_name)" in
+star,sg350h)
+	ucidef_set_interface_lan "lan1 lan2 lan3 lan4"
+	;;
 skyworth,sk-d840n)
 	# The UNI switch needs its conduit and internal lan0 in the LAN bridge.
 	ucidef_set_interface lan device "lan1 lan2 lan3 lan4 lan0 lan-cpu0" \
