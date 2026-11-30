@@ -8,12 +8,17 @@ from Linux bridge ports so transparent bridges outside firewall zones
 can be offloaded via nft_flow_offload. Resolve VLAN bridge ports to their
 physical lower devices for hardware flowtable hooks.
 
+Validate the bridge rules with nft -c before adding them to the firewall
+transaction. Linux 7.3 without the bridge flowtable backport rejects
+these rules, which also prevents the IPv4 and IPv6 firewall and NAT
+rules in the same transaction from loading.
+
 Signed-off-by: Bohdan Chubuk <chbgdn@gmail.com>
 Signed-off-by: pbs05 <27010143+pbs05@users.noreply.github.com>
 ---
 --- a/root/usr/share/ucode/fw4.uc	2026-07-01 09:54:35.812914268 +0300
 +++ b/root/usr/share/ucode/fw4.uc	2026-07-01 09:54:55.802938364 +0300
-@@ -575,6 +575,42 @@
+@@ -575,6 +575,66 @@
  		return false;
  	},
  
@@ -23,6 +28,30 @@ Signed-off-by: pbs05 <27010143+pbs05@users.noreply.github.com>
 +				return true;
 +
 +		return false;
++	},
++
++	render_bridge_offload: function(devices) {
++		if (!length(devices))
++			return "";
++
++		let flags = this.default_option("flow_offloading_hw") ? "\n\t\tflags offload;" : "";
++		let rules = `{
++	flowtable fb {
++		hook ingress priority 0;
++		devices = ${this.set(devices, true)};
++		counter;${flags}
++	}
++
++	chain forward {
++		type filter hook forward priority filter; policy accept;
++		meta l4proto { tcp, udp } flow offload @fb;
++	}
++}`;
++
++		/* Check the full bridge ruleset before adding it to the firewall. */
++		let probe = `table bridge fw4-bridge-offload-test ${rules}`;
++		let rc = system(`/usr/sbin/nft -c '${replace(probe, "'", "'\\''")}' 2>/dev/null`);
++		return rc == 0 ? `table bridge fw4 ${rules}` : "";
 +	},
 +
 +	resolve_bridge_devices: function(devices) {
@@ -58,35 +87,15 @@ Signed-off-by: pbs05 <27010143+pbs05@users.noreply.github.com>
  		let state = null;
 --- a/root/usr/share/firewall4/templates/ruleset.uc	2026-07-01 09:54:35.813882416 +0300
 +++ b/root/usr/share/firewall4/templates/ruleset.uc	2026-07-01 09:55:01.833025066 +0300
-@@ -469,4 +469,31 @@
+@@ -469,4 +469,11 @@
  	}
  {% fw4.includes('table-append') %}
  }
-+table bridge fw4
-+flush table bridge fw4
 +{% if (fw4.check_bridge_flowtable()): %}
++flush table bridge fw4
 +delete flowtable bridge fw4 fb
 +{% endif %}
 +
 +{% let bridge_devices = fw4.resolve_bridge_devices(flowtable_devices); %}
-+{% if (length(bridge_devices) > 0): %}
-+table bridge fw4 {
-+	#
-+	# Bridge flowtable
-+	#
-+	flowtable fb {
-+		hook ingress priority 0;
-+		devices = {{ fw4.set(bridge_devices, true) }};
-+		counter;
-+{% if (fw4.default_option("flow_offloading_hw")): %}
-+		flags offload;
-+{% endif %}
-+	}
-+
-+	chain forward {
-+		type filter hook forward priority filter; policy accept;
-+		meta l4proto { tcp, udp } flow offload @fb;
-+	}
-+}
-+{% endif %}
++{{ fw4.render_bridge_offload(bridge_devices) }}
  {% fw4.includes('ruleset-append') %}
