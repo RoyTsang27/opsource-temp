@@ -1,0 +1,22 @@
+Subject: [PATCH] netifd: acknowledge redundant link-down during teardown
+
+udhcpc can send a deconfig notification after netifd starts tearing down
+the interface. Acknowledge the redundant link-down without emitting a
+second event. Continue rejecting link-up updates during teardown.
+
+--- a/proto-ext.c
++++ b/proto-ext.c
+@@ -353,8 +353,12 @@ proto_ext_update_link(struct proto_ext_state *state, struct blob_attr *data, struc
+ 	bool keep = false;
+ 	bool up;
+ 
+-	if (state->sm == S_TEARDOWN || state->sm == S_SETUP_ABORT)
++	if (state->sm == S_TEARDOWN || state->sm == S_SETUP_ABORT) {
++		/* A stopped protocol may still report that its link is down. */
++		if (tb[NOTIFY_LINK_UP] && !blobmsg_get_bool(tb[NOTIFY_LINK_UP]))
++			return 0;
+ 		return UBUS_STATUS_PERMISSION_DENIED;
++	}
+ 
+ 	if (!tb[NOTIFY_LINK_UP])
+ 		return UBUS_STATUS_INVALID_ARGUMENT;

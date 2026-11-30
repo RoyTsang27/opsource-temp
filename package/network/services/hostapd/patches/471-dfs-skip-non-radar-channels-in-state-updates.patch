@@ -1,0 +1,32 @@
+Subject: [PATCH] hostapd: skip non-radar channels in DFS state updates
+
+A wide channel can contain both radar and non-radar subchannels. Skip
+known non-radar frequencies without warning when updating DFS state.
+Keep the warning for frequencies missing from the current hardware mode.
+
+--- a/src/ap/dfs.c
++++ b/src/ap/dfs.c
+@@ -660,13 +660,16 @@ static int set_dfs_state_freq(struct hostapd_iface *iface, int freq, u32 state)
+ 	wpa_printf(MSG_DEBUG, "set_dfs_state 0x%X for %d MHz", state, freq);
+ 	for (i = 0; i < iface->current_mode->num_channels; i++) {
+ 		chan = &iface->current_mode->channels[i];
+-		if (chan->freq == freq) {
+-			if (chan->flag & HOSTAPD_CHAN_RADAR) {
+-				chan->flag &= ~HOSTAPD_CHAN_DFS_MASK;
+-				chan->flag |= state;
+-				return 1; /* Channel found */
+-			}
+-		}
++		if (chan->freq != freq)
++			continue;
++
++		/* Wide channels can also include non-radar subchannels. */
++		if (!(chan->flag & HOSTAPD_CHAN_RADAR))
++			return 0;
++
++		chan->flag &= ~HOSTAPD_CHAN_DFS_MASK;
++		chan->flag |= state;
++		return 1;
+ 	}
+ 	wpa_printf(MSG_WARNING, "Can't set DFS state for freq %d MHz", freq);
+ 	return 0;
