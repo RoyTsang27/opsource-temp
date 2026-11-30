@@ -10,8 +10,8 @@
 | Customization reference | `tdsafgen1888asd/Device-Build`, branch `main` |
 | Reference commit | `db96277fbc98282751cb1d70b83bc1cd8156eb4d` |
 | Import date | 2026-10-13, Asia/Shanghai |
-| Kernel | Linux 6.18.65 |
-| Kernel archive SHA256 | `c92606f956f09dc50b5a0e2af9e86763fce27ada1647de97f8d1ac8cfc95801d` |
+| Kernel | Linux 6.18.66 |
+| Kernel archive SHA256 | `ec20b4abccab56c0656ae93aa869d650b3436edb6a88cf557b66fb44911811a9` |
 
 The source is an independent snapshot of the official OpenWrt tree with the
 listed customizations. Upstream history is available at the recorded base
@@ -21,8 +21,7 @@ The [2026-11-06 upstream security audit](UPSTREAM-SECURITY-2026-11-06.md)
 records the earlier kernel updates and selected package fixes. The
 [Linux 6.18.63 migration kit](../updates/kernel-6.18.63/) covers the earlier
 6.18.63 kernel and mt76 update from an op-source 6.18.60 build directory.
-The current [6.18.65 preflight record](validation/kernel-6.18.65-preflight.json)
-records patch compatibility and local regression checks for this source.
+The [6.18.66 update](#linux-61866-2026-11-30) records patch compatibility and local regression checks.
 
 ## Device-Build customizations
 
@@ -515,3 +514,34 @@ Device-tree and packaging checks cover the owner's AX3000T, XG-040G-MD,
 XG-040G-MF, XG-140G-TF, TR3000 and TR1200 profiles. Factory/sysupgrade tests use
 fixture kernel/rootfs payloads. Full Linux firmware compilation and hardware
 boot remain unverified. Commits use `[skip ci]`; cloud builds are not started.
+
+## Linux 6.18.66, 2026-11-30
+
+This update moves the shared OpenWrt kernel from 6.18.65 to 6.18.66.
+The ZX279133 profiles use their separate, prepared 6.18.60 kernel.
+
+The [upstream changelog](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.66)
+contains 985 changes plus the release commit. Router fixes include:
+
+- MediaTek PPE cleanup preserves flows bound to other slots in the same hardware
+  hash bucket. The WED updates fix ring setup, reset and detach on affected chips.
+- Flow offloading keeps the correct transport header after removing VLAN, PPPoE
+  or tunnel headers and extends the connection tracking timeout for GRE flows.
+- Bridge VLAN deletion handles switch offload errors, and nftables releases
+  resources when hardware offload rule deletion fails.
+- Airoha EN7581 registers the thermal zone before requesting its interrupt.
+  This fixes a crash reported on the Nokia XG-040G-MD.
+
+Remove the duplicate bridge VLAN patch and refresh the carried MediaTek PPE,
+Airoha thermal, compiler header and GPT patches. The refreshed patches preserve
+the new upstream behavior alongside the OpenWrt changes.
+
+Local preflight applied all 42 generic and platform patch stacks with zero
+fuzz or rejects, compiled 12 device trees, and verified the Nokia tcboot
+factory and sysupgrade packaging with test payloads. The regression suite
+passed 101 tests and skipped 2.
+
+The preflight used a checksum-verified 6.18.64 archive and the two official,
+checksum-verified incremental patches through 6.18.66. The pinned SHA256 is
+from kernel.org's checksum list. A complete firmware build and hardware boot
+remain unverified.

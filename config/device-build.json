@@ -1,8 +1,8 @@
 {
   "name": "op-source",
   "repository": "RoyTsang27/opsource-temp",
-  "kernel": "6.18.65",
-  "kernel_sha256": "c92606f956f09dc50b5a0e2af9e86763fce27ada1647de97f8d1ac8cfc95801d",
+  "kernel": "6.18.66",
+  "kernel_sha256": "ec20b4abccab56c0656ae93aa869d650b3436edb6a88cf557b66fb44911811a9",
   "source": {
     "url": "https://github.com/openwrt/openwrt",
     "branch": "main",
