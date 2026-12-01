@@ -28,6 +28,15 @@ PKG_JOBS?=$(if $(PKG_BUILD_PARALLEL),$(MAKE_J),-j1)
 endif
 
 PKG_BUILD_FLAGS?=
+
+# GLib's Meson fallback can build libffi's MIPS32 assembly with GLib's flags.
+ifdef CONFIG_USE_MIPS16
+  ifeq ($(PKG_NAME),glib2)
+    PKG_BUILD_FLAGS += no-mips16
+    PKG_FILE_DEPENDS += $(INCLUDE_DIR)/package.mk
+  endif
+endif
+
 __unknown_flags=$(filter-out no-iremap no-mips16 gc-sections no-gc-sections lto no-lto no-mold,$(PKG_BUILD_FLAGS))
 ifneq ($(__unknown_flags),)
   $(error unknown PKG_BUILD_FLAGS: $(__unknown_flags))
