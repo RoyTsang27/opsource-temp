@@ -1,0 +1,40 @@
+Subject: [PATCH] wifi: cfg80211: handle the namespace-aware WEXT flush API
+
+Linux 6.18.66 backports the WEXT change that limits notifier flushes to
+the device's network namespace. The native declaration and the stub for
+kernels without WEXT both now require a struct net pointer.
+
+Check the kernel header for the new signature so that backports uses the
+right call on stable branches and vendor kernels as well.
+
+Link: https://patch.msgid.link/20261021144111.611840-1-cratiu@nvidia.com
+
+--- a/net/wireless/Makefile
++++ b/net/wireless/Makefile
+@@ -15,6 +15,12 @@ cfg80211-$(CPTCFG_CFG80211_WEXT) += wext-compat.o wext-sme.o
+ 
+ CFLAGS_trace.o := -I$(src)
+ 
++wext_netns_signature := wireless_nlevent_flush(struct net *
++ifneq ($(shell grep -Fqs '$(wext_netns_signature)' \
++		"$(srctree)/include/net/iw_handler.h" && echo y),)
++CFLAGS_core.o += -DBACKPORT_WEXT_NLEVENT_FLUSH_NETNS
++endif
++
+ cfg80211-$(CPTCFG_CFG80211_USE_KERNEL_REGDB_KEYS) += shipped-certs.o
+ ifneq ($(CPTCFG_CFG80211_EXTRA_REGDB_KEYDIR),)
+ cfg80211-y += extra-certs.o
+--- a/net/wireless/core.c
++++ b/net/wireless/core.c
+@@ -1849,7 +1849,11 @@ static int cfg80211_netdev_notifier_call
+ 		return NOTIFY_DONE;
+ 	}
+ 
++#ifdef BACKPORT_WEXT_NLEVENT_FLUSH_NETNS
++	wireless_nlevent_flush(dev_net(dev));
++#else
+ 	wireless_nlevent_flush();
++#endif
+ 
+ 	return NOTIFY_OK;
+ }
