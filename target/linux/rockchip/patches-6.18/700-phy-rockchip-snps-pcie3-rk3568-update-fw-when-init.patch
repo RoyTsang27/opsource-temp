@@ -66,7 +66,7 @@ Change-Id: I6624b6af2ede3c2fca61c0f753a08a33ce69a6d2
  	ret = regmap_read_poll_timeout(priv->phy_grf,
  				       GRF_PCIE30PHY_STATUS0,
  				       reg, SRAM_INIT_DONE(reg),
- 				       0, 500);
+ 				       1000, RK_PCIE_SRAM_INIT_TIMEOUT_US);
 -	if (ret)
 +	if (ret) {
  		dev_err(&priv->phy->dev, "%s: lock failed 0x%x, check input refclk and power supply\n",

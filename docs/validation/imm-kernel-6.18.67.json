@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-07",
+  "repository": "RoyTsang27/opsource-temp",
+  "branch": "imm",
+  "kernel": {
+    "previous": "6.18.66",
+    "version": "6.18.67",
+    "archive_sha256": "5101aecb9198c8153f6915b5f5186333b8e5f01b7f19ae465f39c14dc3a0a54c",
+    "archive_checksum_source": "https://cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc",
+    "full_archive_downloaded_for_local_checks": false,
+    "changelog_sha256": "0419c6ef273d89ce4bc0ada115dd90be8688d731d3047e315c33c0010c9633f9",
+    "source_preparation": {
+      "method": "Verified Linux 6.18.64 archive plus verified official incremental patches through 6.18.67",
+      "baseline_archive": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.64.tar.xz",
+      "baseline_archive_sha256": "020d45510c539972e6f14c5c71566878d3b7ef56fb082b3e09134f2ebaade562",
+      "incremental_patches": {
+        "https://cdn.kernel.org/pub/linux/kernel/v6.x/incr/patch-6.18.64-65.xz": "e2e3f71c6931b4fb7375c8fd42b5e8b140345a46ba2c27af93cf8b8481cc4524",
+        "https://cdn.kernel.org/pub/linux/kernel/v6.x/incr/patch-6.18.65-66.xz": "4339f9954239599460b99961d874a44a9dc7f1c4ff8e6d02863829267429c468",
+        "https://cdn.kernel.org/pub/linux/kernel/v6.x/incr/patch-6.18.66-67.xz": "59d2edb60cd7e631efa2be9ff56e024e527322fb23d0948c74c47a6a1d5ce1bf"
+      },
+      "checksum_source": "https://cdn.kernel.org/pub/linux/kernel/v6.x/incr/sha256sums.asc",
+      "incremental_fuzz": 0,
+      "incremental_rejects": 0,
+      "extracted_original_files": 6256,
+      "prepared_makefile_version": "6.18.67"
+    }
+  },
+  "kernel_patches": {
+    "stacks": 46,
+    "fuzz": 0,
+    "rejects": 0,
+    "method": "Generic backports, pending, hack and platform stacks after source overlays.",
+    "patch_applications": 28750,
+    "targets": {
+      "airoha": 735,
+      "apm821xx": 580,
+      "armsr": 575,
+      "at91": 572,
+      "ath79": 608,
+      "bcm27xx": 1465,
+      "bcm47xx": 587,
+      "bcm4908": 575,
+      "bcm53xx": 619,
+      "bmips": 586,
+      "d1": 574,
+      "econet": 633,
+      "gemini": 590,
+      "generic": 572,
+      "imx": 581,
+      "ipq40xx": 597,
+      "ipq806x": 598,
+      "ixp4xx": 575,
+      "kirkwood": 595,
+      "lantiq": 593,
+      "layerscape": 584,
+      "loongarch64": 572,
+      "malta": 572,
+      "mediatek": 715,
+      "microchipsw": 597,
+      "mpc85xx": 595,
+      "mvebu": 615,
+      "mxs": 572,
+      "octeon": 587,
+      "omap": 573,
+      "pistachio": 585,
+      "qoriq": 573,
+      "qualcommax": 670,
+      "qualcommbe": 644,
+      "ramips": 618,
+      "realtek": 690,
+      "rockchip": 867,
+      "sifiveu": 573,
+      "siflower": 588,
+      "starfive": 628,
+      "stm32": 575,
+      "sunxi": 651,
+      "tegra": 573,
+      "uml": 573,
+      "x86": 576,
+      "zynq": 574
+    }
+  },
+  "removed_backports": [
+    "target/linux/generic/pending-6.18/791-tg3-Fix-DMA-allocations-on-57766-devices.patch",
+    "target/linux/mediatek/patches-6.18/091-v7.1-drm-gem-dma-Support-dedicated-DMA-device-for-allocat.patch"
+  ],
+  "mac80211": {
+    "patches": 325,
+    "fuzz": 0,
+    "rejects": 0,
+    "compiler_targets": [
+      "aarch64-linux-gnu",
+      "mipsel-linux-gnu"
+    ],
+    "wext_probes": "Verified caller with WEXT enabled and disabled using native 6.18.65 and 6.18.67 API declarations.",
+    "sysfs_probes": "Verified namespace callback types against 6.18.64, 6.18.65 and 6.18.67 declarations."
+  },
+  "bridge_probe": "Accepted, queued and rejected frame ownership passed using the patched receive branch and callback with stubs.",
+  "limits": [
+    "Full firmware compilation and hardware boot were not performed."
+  ]
+}

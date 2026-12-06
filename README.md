@@ -4,7 +4,7 @@
 
 This is the independent ImmortalWrt source branch **`imm`** of
 [`RoyTsang27/opsource-temp`](https://github.com/RoyTsang27/opsource-temp/tree/imm),
-based on official ImmortalWrt master with **Linux 6.18.66**.
+based on official ImmortalWrt master with **Linux 6.18.67**.
 See [source provenance, kernel changes and build instructions](docs/IMM-SOURCE.md).
 
 ImmortalWrt is a fork of [OpenWrt](https://openwrt.org), with more packages ported, more devices supported, default optimized profiles and localization modifications for mainland China users.<br/>

@@ -7,7 +7,26 @@ package sources, feeds, device definitions and license notices. Its source
 history is separate from the OpenWrt-based
 [`op-source` reference](https://github.com/tdsafgen1888asd/op-source/tree/main).
 The branch was first published in [`RoyTsang27/op-source`](https://github.com/RoyTsang27/op-source/tree/imm).
-The 6.18.66 update is published in [`RoyTsang27/opsource-temp`](https://github.com/RoyTsang27/opsource-temp/tree/imm).
+Updates are published on the [`imm` branch of RoyTsang27/opsource-temp](https://github.com/RoyTsang27/opsource-temp/tree/imm).
+
+## Linux 6.18.67 update, 2026-12-07
+
+The kernel selector pins Linux 6.18.67 and the published SHA256 of
+`linux-6.18.67.tar.xz`. [Kernel.org checksums](https://cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc).
+
+The bridge patch still permits local delivery on disabled ports. It now
+passes accepted frames to the local stack and leaves queued frames for the
+stable kernel’s reinjection callback. The stable release also supersedes
+the carried Broadcom tg3 DMA workaround and the DRM GEM DMA backport.
+Refresh the Raspberry Pi VC4 and Realtek phylink patches for the new source
+context. Keep the Rockchip RK3568 PCIe PHY firmware loader and preserve the
+stable kernel’s longer SRAM initialization timeout.
+[Linux 6.18.67 changelog](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.67).
+
+Local validation uses the verified 6.18.64 archive and the official
+incremental patches through 6.18.67. The results include kernel patch
+application, the mac80211 compiler probes and the bridge receive path.
+[6.18.67 validation](validation/imm-kernel-6.18.67.json).
 
 ## Linux 6.18.66 update, 2026-11-30
 
@@ -150,7 +169,7 @@ make -j2 V=s
 
 ## Validation
 
-See [the current validation record](validation/imm-kernel-6.18.66.json) for the
+See [the current validation record](validation/imm-kernel-6.18.67.json) for the
 kernel-source checksums, per-platform kernel patch results and wireless
 checks. The [initial 6.18.64 record](validation/imm-kernel-6.18.64.json)
 records the branch's creation. Patches are applied in build-system order
