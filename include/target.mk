@@ -57,7 +57,8 @@ DEFAULT_PACKAGES.router:=\
 	odhcp6c \
 	odhcpd-ipv6only \
 	ppp \
-	ppp-mod-pppoe
+	ppp-mod-pppoe \
+	ustp
 
 ifneq ($(DUMP),)
   all: dumpinfo
@@ -93,6 +94,11 @@ endif
 # include ujail on systems with enough storage
 ifeq ($(filter small_flash,$(FEATURES)),)
   DEFAULT_PACKAGES+=procd-ujail
+endif
+
+# legacy-sdcard upgrades need partx after writing the full image
+ifneq ($(filter legacy-sdcard,$(FEATURES)),)
+  DEFAULT_PACKAGES+=partx-utils
 endif
 
 # Add device specific packages (here below to allow device type set from subtarget)
@@ -300,7 +306,7 @@ ifeq ($(DUMP),1)
     ifneq ($(CONFIG_OF),)
       FEATURES += dt
     endif
-    ifneq ($(CONFIG_GENERIC_GPIO)$(CONFIG_GPIOLIB),)
+    ifneq ($(CONFIG_GPIOLIB),)
       FEATURES += gpio
     endif
     ifneq ($(CONFIG_PCI),)

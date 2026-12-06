@@ -6,7 +6,8 @@
 | --- | --- |
 | Repository | `RoyTsang27/opsource-temp`, branch `main` |
 | Base | Official `openwrt/openwrt`, branch `main` |
-| Base commit | `0ad1348fb2a7f49c9c5941d4d8c98f88b6974e8d` |
+| Current upstream snapshot | `de933ffecbf4f8be32bcc78d5e26170c1317245a` (2026-12-06) |
+| Original base commit | `0ad1348fb2a7f49c9c5941d4d8c98f88b6974e8d` |
 | Customization reference | `tdsafgen1888asd/Device-Build`, branch `main` |
 | Reference commit | `db96277fbc98282751cb1d70b83bc1cd8156eb4d` |
 | Import date | 2026-10-13, Asia/Shanghai |
@@ -16,6 +17,11 @@
 The source is an independent snapshot of the official OpenWrt tree with the
 listed customizations. Upstream history is available at the recorded base
 commit. All source copyright notices and licenses are retained.
+
+The December sync refreshed the core build system, tools, packages and target
+patch series and retired the OpenWrt 6.12 targets. Local profiles, tcboot image
+and upgrade logic, and build workflows were carried forward. The snapshot keeps
+the downstream netifd WAN teardown fix and the mt76 security patch series.
 
 The [2026-11-06 upstream security audit](UPSTREAM-SECURITY-2026-11-06.md)
 records the earlier kernel updates and selected package fixes. The

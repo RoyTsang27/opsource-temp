@@ -6,7 +6,7 @@
   "source": {
     "url": "https://github.com/openwrt/openwrt",
     "branch": "main",
-    "commit": "0ad1348fb2a7f49c9c5941d4d8c98f88b6974e8d"
+    "commit": "de933ffecbf4f8be32bcc78d5e26170c1317245a"
   },
   "default_devices": [
     "ax3000t",
