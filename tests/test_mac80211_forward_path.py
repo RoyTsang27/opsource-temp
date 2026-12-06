@@ -1,3 +1,5 @@
+from hashlib import sha256
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -69,10 +71,15 @@ int main(void)
 
     def test_migration_kit_contains_the_kernel_companion(self):
         bundle = ROOT / 'updates/kernel-6.18.63'
-        required = [*sorted(PATCH.parent.glob('706-*.patch')),
-                    ROOT / 'target/linux/generic/hack-6.18/650-netfilter-add-xt_FLOWOFFLOAD-target.patch']
-        self.assertEqual(len(required), 3)
-        delta = (bundle / 'patches/op-source-6.18.60-to-6.18.63.patch').read_text()
-        for patch in required:
-            self.assertEqual((bundle / 'files' / patch.relative_to(ROOT)).read_bytes(), patch.read_bytes())
-            self.assertIn(str(patch.relative_to(ROOT)), delta)
+        required = (
+            'target/linux/generic/backport-6.18/706-01-v7.3-net-pass-net_device_path_ctx-to-dev_fill_forward_path.patch',
+            'target/linux/generic/backport-6.18/706-02-v7.3-netfilter-flowtable-restore-ieee80211-forward-path.patch',
+            'target/linux/generic/hack-6.18/650-netfilter-add-xt_FLOWOFFLOAD-target.patch',
+        )
+        manifest = json.loads((bundle / 'manifest.json').read_text())
+        entries = {entry['path']: entry for entry in manifest['files']}
+        delta = (bundle / manifest['patch']).read_text()
+        for path in required:
+            entry = entries[path]
+            self.assertEqual(sha256((bundle / entry['payload']).read_bytes()).hexdigest(), entry['after'])
+            self.assertIn(f'diff --git a/{path} b/{path}\n', delta)

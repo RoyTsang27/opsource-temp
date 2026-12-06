@@ -11,8 +11,8 @@
 | Customization reference | `tdsafgen1888asd/Device-Build`, branch `main` |
 | Reference commit | `db96277fbc98282751cb1d70b83bc1cd8156eb4d` |
 | Import date | 2026-10-13, Asia/Shanghai |
-| Kernel | Linux 6.18.66 |
-| Kernel archive SHA256 | `ec20b4abccab56c0656ae93aa869d650b3436edb6a88cf557b66fb44911811a9` |
+| Kernel | Linux 6.18.67 |
+| Kernel archive SHA256 | `5101aecb9198c8153f6915b5f5186333b8e5f01b7f19ae465f39c14dc3a0a54c` |
 
 The source is an independent snapshot of the official OpenWrt tree with the
 listed customizations. Upstream history is available at the recorded base
@@ -27,7 +27,7 @@ The [2026-11-06 upstream security audit](UPSTREAM-SECURITY-2026-11-06.md)
 records the earlier kernel updates and selected package fixes. The
 [Linux 6.18.63 migration kit](../updates/kernel-6.18.63/) covers the earlier
 6.18.63 kernel and mt76 update from an op-source 6.18.60 build directory.
-The [6.18.66 update](#linux-61866-2026-11-30) records patch compatibility and local regression checks.
+The [6.18.67 update](#linux-61867-2026-12-07) records patch compatibility and local regression checks.
 
 ## Device-Build customizations
 
@@ -551,3 +551,28 @@ The preflight used a checksum-verified 6.18.64 archive and the two official,
 checksum-verified incremental patches through 6.18.66. The pinned SHA256 is
 from kernel.org's checksum list. A complete firmware build and hardware boot
 remain unverified.
+
+## Linux 6.18.67, 2026-12-07
+
+The shared OpenWrt kernel moves to Linux 6.18.67. The STAR SG350H and Skyworth
+SK-D840N profiles use their separately pinned ZX279133 kernel at 6.18.60.
+
+The stable release includes the bridge fix for queued link-local frames,
+STMMAC receive checksum fixes and dedicated DRM DMA device support. The OpenWrt
+bridge patch now passes accepted frames from disabled ports to the local stack
+and lets the kernel reinjection callback consume queued frames. The kernel
+replaces five carried DRM, STMMAC and tg3 patches. The Broadcom VC4 and Realtek
+PCS patches were refreshed for the stable tree.
+[Linux 6.18.67 changelog](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.67)
+
+Local preflight applied 45 generic and platform patch stacks, plus the
+mac80211, mt76, hostapd and dnsmasq package patch series, without fuzz or
+rejects. AArch64 and MIPS compiler probes exercised the mac80211 WEXT caller.
+A bridge probe checked accepted, queued and rejected frame ownership.
+All 12 device trees compiled. Four Nokia tcboot packaging fixtures passed
+image validation, including both sysupgrade signatures. The regression
+suite passed 101 tests and skipped 2.
+
+The kernel patch checks used files from the verified Linux 6.18.64 archive
+with checksum-verified stable increments through 6.18.67. A complete Linux
+firmware build and hardware boot remain unverified.
