@@ -24,7 +24,7 @@ Signed-off-by: Frank Li <Frank.Li@nxp.com>
  #include "imx8mp-pinfunc.h"
  
  &{/} {
-@@ -80,11 +81,11 @@
+@@ -81,11 +82,11 @@
  		pinctrl-names = "default";
  		pinctrl-0 = <&pinctrl_touch>;
  		interrupt-parent = <&gpio1>;

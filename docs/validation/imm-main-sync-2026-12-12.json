@@ -1,0 +1,511 @@
+{
+  "date": "2026-12-12",
+  "immortalwrt_baseline": "3fa0682adfb7909da58c5e5431b56f884b7575a0",
+  "main_reference": "3bf102d8cbd3783435bf888217776977ade6b5b7",
+  "kernel": {
+    "version": "6.18.67",
+    "sha256": "5101aecb9198c8153f6915b5f5186333b8e5f01b7f19ae465f39c14dc3a0a54c",
+    "source_preparation": {
+      "method": "Verified Linux 6.18.64 archive plus verified official incremental patches through 6.18.67",
+      "baseline_archive": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.64.tar.xz",
+      "baseline_archive_sha256": "020d45510c539972e6f14c5c71566878d3b7ef56fb082b3e09134f2ebaade562",
+      "incremental_patches": {
+        "https://cdn.kernel.org/pub/linux/kernel/v6.x/incr/patch-6.18.64-65.xz": "e2e3f71c6931b4fb7375c8fd42b5e8b140345a46ba2c27af93cf8b8481cc4524",
+        "https://cdn.kernel.org/pub/linux/kernel/v6.x/incr/patch-6.18.65-66.xz": "4339f9954239599460b99961d874a44a9dc7f1c4ff8e6d02863829267429c468",
+        "https://cdn.kernel.org/pub/linux/kernel/v6.x/incr/patch-6.18.66-67.xz": "59d2edb60cd7e631efa2be9ff56e024e527322fb23d0948c74c47a6a1d5ce1bf"
+      },
+      "checksum_source": "https://cdn.kernel.org/pub/linux/kernel/v6.x/incr/sha256sums.asc",
+      "incremental_fuzz": 0,
+      "incremental_rejects": 0,
+      "extracted_original_files": 6440,
+      "prepared_makefile_version": "6.18.67"
+    },
+    "targets": {
+      "generic": {
+        "patches": 589,
+        "failure": null
+      },
+      "airoha": {
+        "patches": 769,
+        "failure": null
+      },
+      "apm821xx": {
+        "patches": 599,
+        "failure": null
+      },
+      "armsr": {
+        "patches": 592,
+        "failure": null
+      },
+      "at91": {
+        "patches": 589,
+        "failure": null
+      },
+      "ath79": {
+        "patches": 625,
+        "failure": null
+      },
+      "bcm27xx": {
+        "patches": 1568,
+        "failure": null
+      },
+      "bcm47xx": {
+        "patches": 604,
+        "failure": null
+      },
+      "bcm4908": {
+        "patches": 592,
+        "failure": null
+      },
+      "bcm53xx": {
+        "patches": 637,
+        "failure": null
+      },
+      "bmips": {
+        "patches": 603,
+        "failure": null
+      },
+      "d1": {
+        "patches": 591,
+        "failure": null
+      },
+      "econet": {
+        "patches": 650,
+        "failure": null
+      },
+      "gemini": {
+        "patches": 624,
+        "failure": null
+      },
+      "imx": {
+        "patches": 598,
+        "failure": null
+      },
+      "ipq40xx": {
+        "patches": 614,
+        "failure": null
+      },
+      "ipq806x": {
+        "patches": 615,
+        "failure": null
+      },
+      "ixp4xx": {
+        "patches": 592,
+        "failure": null
+      },
+      "kirkwood": {
+        "patches": 612,
+        "failure": null
+      },
+      "lantiq": {
+        "patches": 610,
+        "failure": null
+      },
+      "layerscape": {
+        "patches": 601,
+        "failure": null
+      },
+      "loongarch64": {
+        "patches": 589,
+        "failure": null
+      },
+      "malta": {
+        "patches": 589,
+        "failure": null
+      },
+      "mediatek": {
+        "patches": 735,
+        "failure": null
+      },
+      "microchipsw": {
+        "patches": 614,
+        "failure": null
+      },
+      "mpc85xx": {
+        "patches": 612,
+        "failure": null
+      },
+      "mvebu": {
+        "patches": 638,
+        "failure": null
+      },
+      "mxs": {
+        "patches": 589,
+        "failure": null
+      },
+      "octeon": {
+        "patches": 604,
+        "failure": null
+      },
+      "omap": {
+        "patches": 590,
+        "failure": null
+      },
+      "pistachio": {
+        "patches": 602,
+        "failure": null
+      },
+      "qoriq": {
+        "patches": 590,
+        "failure": null
+      },
+      "qualcommax": {
+        "patches": 726,
+        "failure": null
+      },
+      "qualcommbe": {
+        "patches": 664,
+        "failure": null
+      },
+      "ramips": {
+        "patches": 635,
+        "failure": null
+      },
+      "realtek": {
+        "patches": 711,
+        "failure": null
+      },
+      "rockchip": {
+        "patches": 913,
+        "failure": null
+      },
+      "sifiveu": {
+        "patches": 590,
+        "failure": null
+      },
+      "siflower": {
+        "patches": 605,
+        "failure": null
+      },
+      "starfive": {
+        "patches": 646,
+        "failure": null
+      },
+      "stm32": {
+        "patches": 592,
+        "failure": null
+      },
+      "sunxi": {
+        "patches": 670,
+        "failure": null
+      },
+      "tegra": {
+        "patches": 590,
+        "failure": null
+      },
+      "uml": {
+        "patches": 590,
+        "failure": null
+      },
+      "x86": {
+        "patches": 593,
+        "failure": null
+      },
+      "zte": {
+        "patches": 589,
+        "failure": null
+      },
+      "zynq": {
+        "patches": 591,
+        "failure": null
+      }
+    }
+  },
+  "packages": {
+    "mac80211": {
+      "patches": 405,
+      "fuzz": 0,
+      "rejects": 0,
+      "compiled_probes": [
+        "WEXT header compatibility on AArch64 and MIPS",
+        "sysfs namespace callback ABI on AArch64 and MIPS"
+      ]
+    },
+    "mt76": {
+      "patches": 75,
+      "rejects": 0,
+      "fuzz": 0,
+      "archive_sha256": "3a3844097e66021f21f0ec8508cb740ef6536a2243f74c47fd5a898edb26839f"
+    },
+    "netifd": {
+      "patches": 1,
+      "rejects": 0,
+      "fuzz": 0,
+      "archive_sha256": "dd1ea2794b26cbca270132304ee278b009b1ba7eb7dea14651bbf8fe84ec6320"
+    },
+    "hostapd": {
+      "patches": 277,
+      "rejects": 0,
+      "fuzz": 0,
+      "archive_sha256": "887ce6f40aa1a23ccbd1ff06c80c09d8ec549f96355158319e6f4ab028020fc7"
+    }
+  },
+  "device_packaging": {
+    "kernel": "6.18.67",
+    "device_trees": {
+      "an7581-evb-multievb": {
+        "compiled": true,
+        "sha256": "cf49b8e62cdfdec4ca08e96e7206357b26f2a2268fc755f339d8f87911cfae20"
+      },
+      "an7581-fiberhome-an4475-g2": {
+        "compiled": true,
+        "sha256": "ee51bfa6c9244e018244ad41080f861752e539d22199edf7119d872c9790983b"
+      },
+      "an7581-fiberhome-hg5382a": {
+        "compiled": true,
+        "sha256": "6afbc16ce495859863fddf26fb43ac700d3716f0c3c7de458e8f7f95458601ae"
+      },
+      "an7581-fiberhome-hg5585f-ct": {
+        "compiled": true,
+        "sha256": "fe8dbc5f92d0d10adf82feb452e0bfae1faa1eaabbac3b7913813c927bf3d835"
+      },
+      "an7581-fiberhome-hg5585f-ct-usb-sfp": {
+        "compiled": true,
+        "sha256": "65d761fed227316f42efe7072527c4c1967455da676263dc6ba8fdca5f5cf686"
+      },
+      "an7581-fiberhome-hg5585f-cu": {
+        "compiled": true,
+        "sha256": "90c058fd22fa46c6dee9afe06a4599badd96cf769da072199c532f4b5955a9ba"
+      },
+      "an7581-fiberhome-hg5585f-cu-usb-sfp": {
+        "compiled": true,
+        "sha256": "1fe1ade3699f5a54ba4a2b1562fc7c69d228a8990a3d671fca5c4a314d9e271c"
+      },
+      "an7581-gemtek-xg2010g": {
+        "compiled": true,
+        "sha256": "735049ac0c3f1e31c38430fa9716e84c25f99fe408ad9d355221016b2494149a"
+      },
+      "an7581-gemtek_xr1710g-ubi": {
+        "compiled": true,
+        "sha256": "708daaa5cb65deb0f589b691a98b3ea29779b599050c13829dafad5e880a8e68"
+      },
+      "an7581-h3c-hm2004-du": {
+        "compiled": true,
+        "sha256": "2819b260edffd28371ed1c2a45e9fedd81a0169efb6cb96653fe5a7fba2e54f0"
+      },
+      "an7581-nokia-valyrian": {
+        "compiled": true,
+        "sha256": "fd82fa3ea68d8c16ef21c61dc46f03f5fb26b28224505b4ad76bfc1fe14a97ba"
+      },
+      "an7581-nokia_xg-040g-md": {
+        "compiled": true,
+        "sha256": "b21f96411604811b8e17fb4866cfb87361e51344d465ee87ac0448fb00d209b0"
+      },
+      "an7581-nokia_xg-040g-md-tcboot": {
+        "compiled": true,
+        "sha256": "ebf5113dff275d19fa1325ee05d239369978e94dea7774bcb125315fecdf9979"
+      },
+      "an7581-nokia_xg-040g-md-ubi": {
+        "compiled": true,
+        "sha256": "91ab9c100251a280eb1300546af2b7fe80b2b55baaa9119ccad215a426dd2518"
+      },
+      "an7581-nokia_xg-040g-md-ubi-usb-sfp": {
+        "compiled": true,
+        "sha256": "3632ebfc3862bd2dcb37eb0d04844667185f419e49762fd781da37521fca5904"
+      },
+      "an7581-nokia_xg-040g-tf-ubi": {
+        "compiled": true,
+        "sha256": "ab8924fc59bbc5e9cae0b4e86f484fc085d65c9a3de68618176e7a0da4f910d4"
+      },
+      "an7581-nokia_xg-140g-tf-tcboot": {
+        "compiled": true,
+        "sha256": "2c5b2e5748f7a3040da0a5cd2a6600252e1fd2686ecc04651da3cfdcab1bb714"
+      },
+      "an7581-q1000k": {
+        "compiled": true,
+        "sha256": "9087770479e43d2cf3067f70770cdfe24e900ee3de7d75dc7b277a106303eb46"
+      },
+      "an7581-unionman-ung00a": {
+        "compiled": true,
+        "sha256": "3b479ce3bd87e66c49176cd9f8f427cfc2c4ebc562be124cb62eeced2a992450"
+      },
+      "an7581-w1700k-ubi": {
+        "compiled": true,
+        "sha256": "6947d5fc981d91d90a767a9f5e98a770775291ce423fa46889a2e29faef57125"
+      },
+      "an7581-znxt-zn504xg-d": {
+        "compiled": true,
+        "sha256": "3605e039dcd5ac37569ccbc23da069a7aafd579cd23a601180bfa71bd11d0d75"
+      },
+      "an7581-znxt-zn515xg-d": {
+        "compiled": true,
+        "sha256": "756e0dd3746b5c716d4db2ebb11d8f6a72552e7285d8b993b077b2813beebee0"
+      },
+      "an7583-evb-multievb": {
+        "compiled": true,
+        "sha256": "00be639ec1a05b217aafebfc7555238cca04eadf5f30996e8691e176d2f1bd26"
+      },
+      "an7583-nokia_xg-040g-mf": {
+        "compiled": true,
+        "sha256": "b286b97643c33978a42ecbc805e5d55fa0f1061874561fc7f5f28bccf614a3e6"
+      },
+      "an7583-nokia_xg-040g-mf-ubi": {
+        "compiled": true,
+        "sha256": "8b1b9779acc43105e7be4a72485d61494409dbe8d9a3a9511d5c1c88737791e8"
+      },
+      "en7523-evb": {
+        "compiled": true,
+        "sha256": "47053bb5944ebe4a908584a30f9a1fba77ab82d64f8a92d92a0eaaa30f00c2e6"
+      },
+      "mt7981b-xiaomi-mi-router-ax3000t": {
+        "compiled": true,
+        "sha256": "1db8e602886fb1fec416685a47b177c2be7d5062be697076bed418345e21cae4"
+      },
+      "mt7981b-xiaomi-mi-router-ax3000t-ubootmod": {
+        "compiled": true,
+        "sha256": "be3e5ce73a1b16b4ce7c18f978e1ad3cf8a3097ac577eeafc70f7c497b1fea62"
+      },
+      "mt7981b-cudy-tr3000-v1": {
+        "compiled": true,
+        "sha256": "6ee9d203d7d4385673c22ba0f5022a1a737f5b10e6eb64fd68f789ea857f12ed"
+      },
+      "mt7981b-cudy-tr3000-256mb-v1": {
+        "compiled": true,
+        "sha256": "3bb824abdb583b2a1165470cc595eb7db117b541696f939a03276a4d30151079"
+      },
+      "mt7981b-cudy-tr3000-v1-ubootmod": {
+        "compiled": true,
+        "sha256": "50b6713e129729120230fa6863f636dbe422191e7e07229de9464a91097a36b3"
+      },
+      "mt7628an_cudy_tr1200-v1": {
+        "compiled": true,
+        "sha256": "4a2c9e8278f7cd9959c8a4dd16409e5ff6005c263af7e5db5f092a202dc90477"
+      }
+    },
+    "images": {
+      "immortalwrt-airoha-an7581-nokia_xg-040g-md-tcboot-squashfs-factory.bin": {
+        "size": 60162048,
+        "sha256": "312edc7f8c6bb6d73ca6941e01f4d4420842567e57af1507161a3347a07bd738"
+      },
+      "immortalwrt-airoha-an7581-nokia_xg-040g-md-tcboot-squashfs-sysupgrade.bin": {
+        "size": 49777481,
+        "sha256": "d935f13456c39cccb052a39d5c0b900283bd6c06bf1824e2761cdaa632e0701d"
+      },
+      "immortalwrt-airoha-an7581-nokia_xg-140g-tf-tcboot-squashfs-factory.bin": {
+        "size": 60162048,
+        "sha256": "ce254e6080882594d0a2c5437072f6cf13434cc868ded7bb905d49cc04dd3949"
+      },
+      "immortalwrt-airoha-an7581-nokia_xg-140g-tf-tcboot-squashfs-sysupgrade.bin": {
+        "size": 49777481,
+        "sha256": "87acb4d290e1dc8c6c9cea7e0c9b4952aa6a5e166ec14ca7c32bc12f91b02658"
+      }
+    },
+    "checks": [
+      "32 device trees compiled against prepared Linux 6.18.67 inputs",
+      "rootfs ubiblock arguments survive the exact failing U-Boot command line",
+      "MD and TF partition bounds and distinct USB settings verified",
+      "real factory recipes retain 8 MiB FIT prefix, 2 KiB VID and volume IDs 0/1/2",
+      "both factory images passed the build-time EOF/UBI checker",
+      "both sysupgrade archives match their FIT and SquashFS payloads",
+      "both sysupgrade metadata records support both tcboot models",
+      "both sysupgrade signatures verified with native fwtool, ucert and usign"
+    ],
+    "limitations": [
+      "fixture kernel and rootfs payloads used for packaging; not installable firmware",
+      "no complete Linux firmware cross-build",
+      "no hardware boot or flash test"
+    ]
+  },
+  "pon_profiles": {
+    "fiberhome_an4475-g2": {
+      "subtarget": "an7581",
+      "dts": "an7581-fiberhome-an4475-g2",
+      "frontend": "kmod-airoha-paged-bosa"
+    },
+    "fiberhome_hg5382a": {
+      "subtarget": "an7581",
+      "dts": "an7581-fiberhome-hg5382a",
+      "frontend": "kmod-airoha-paged-bosa"
+    },
+    "fiberhome_hg5585f-ct": {
+      "subtarget": "an7581",
+      "dts": "an7581-fiberhome-hg5585f-ct",
+      "frontend": "kmod-airoha-paged-bosa"
+    },
+    "fiberhome_hg5585f-ct-usb-sfp": {
+      "subtarget": "an7581",
+      "dts": "an7581-fiberhome-hg5585f-ct-usb-sfp",
+      "frontend": "kmod-airoha-paged-bosa"
+    },
+    "fiberhome_hg5585f-cu": {
+      "subtarget": "an7581",
+      "dts": "an7581-fiberhome-hg5585f-cu",
+      "frontend": "kmod-airoha-paged-bosa"
+    },
+    "fiberhome_hg5585f-cu-usb-sfp": {
+      "subtarget": "an7581",
+      "dts": "an7581-fiberhome-hg5585f-cu-usb-sfp",
+      "frontend": "kmod-airoha-paged-bosa"
+    },
+    "gemtek_xg2010g": {
+      "subtarget": "an7581",
+      "dts": "an7581-gemtek-xg2010g",
+      "frontend": "kmod-airoha-en7572"
+    },
+    "h3c_hm2004-du": {
+      "subtarget": "an7581",
+      "dts": "an7581-h3c-hm2004-du",
+      "frontend": "kmod-airoha-en7572"
+    },
+    "nokia_xg-040g-md-tcboot": {
+      "subtarget": "an7581",
+      "dts": "an7581-nokia_xg-040g-md-tcboot",
+      "frontend": "kmod-airoha-en7572"
+    },
+    "nokia_xg-040g-md-ubi": {
+      "subtarget": "an7581",
+      "dts": "an7581-nokia_xg-040g-md-ubi",
+      "frontend": "kmod-airoha-en7572"
+    },
+    "nokia_xg-040g-md-ubi-usb-sfp": {
+      "subtarget": "an7581",
+      "dts": "an7581-nokia_xg-040g-md-ubi-usb-sfp",
+      "frontend": "kmod-airoha-en7572"
+    },
+    "nokia_xg-040g-tf-ubi": {
+      "subtarget": "an7581",
+      "dts": "an7581-nokia_xg-040g-tf-ubi",
+      "frontend": "kmod-airoha-en7572"
+    },
+    "unionman_ung00a": {
+      "subtarget": "an7581",
+      "dts": "an7581-unionman-ung00a",
+      "frontend": "kmod-airoha-en7572"
+    },
+    "znxt_zn504xg-d": {
+      "subtarget": "an7581",
+      "dts": "an7581-znxt-zn504xg-d",
+      "frontend": "kmod-airoha-en7572"
+    },
+    "znxt_zn515xg-d": {
+      "subtarget": "an7581",
+      "dts": "an7581-znxt-zn515xg-d",
+      "frontend": "kmod-airoha-en7572"
+    },
+    "nokia_xg-040g-mf": {
+      "subtarget": "an7583",
+      "dts": "an7583-nokia_xg-040g-mf",
+      "frontend": "kmod-airoha-en7572"
+    },
+    "nokia_xg-040g-mf-ubi": {
+      "subtarget": "an7583",
+      "dts": "an7583-nokia_xg-040g-mf-ubi",
+      "frontend": "kmod-airoha-en7572"
+    }
+  },
+  "unit_tests": {
+    "python": "3.12",
+    "passed": 78,
+    "skipped": 5,
+    "failed": 0,
+    "skipped_requirements": [
+      "Ninja concurrency harness (4)",
+      "Linux /dev/full (1)"
+    ]
+  },
+  "scope": {
+    "full_firmware_build": false,
+    "hardware_boot_or_flash": false,
+    "external_zte_vendor_kernel": "6.18.60 (SK-D840N and SG350H)"
+  }
+}

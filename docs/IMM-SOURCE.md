@@ -9,6 +9,28 @@ history is separate from the OpenWrt-based
 The branch was first published in [`RoyTsang27/op-source`](https://github.com/RoyTsang27/op-source/tree/imm).
 Updates are published on the [`imm` branch of RoyTsang27/opsource-temp](https://github.com/RoyTsang27/opsource-temp/tree/imm).
 
+## Main source sync, 2026-12-12
+
+The current source incorporates
+[ImmortalWrt's official source sync of 2026-12-10](https://github.com/immortalwrt/immortalwrt/commit/3fa0682adfb7909da58c5e5431b56f884b7575a0)
+and the downstream changes through
+[`opsource-temp/main` at `3bf102d8`](https://github.com/RoyTsang27/opsource-temp/commit/3bf102d8cbd3783435bf888217776977ade6b5b7).
+The generic kernel stays at 6.18.67, and builds use ImmortalWrt feeds.
+
+- Add 17 paired Airoha profiles with optional PON, including the Nokia MD
+  tcboot layout. The MD and TF tcboot images retain their FIT prefix and
+  UBI kernel/rootfs volume IDs. [Device profiles](../README.PonWrt.md).
+- Add the AX3000T Ethernet and AN8855 fixes, the netifd WAN teardown fix,
+  the hostapd DFS fix, and the reviewed mt76 patch stack from `main` on
+  the branch's existing `0936617d` driver source.
+- Port the device presets, signing checks and LLVM-BPF tooling. The
+  Skyworth SK-D840N and STAR SG350H profiles use the external vendor
+  Linux 6.18.60 tree required by those boards.
+
+The [source sync validation record](validation/imm-main-sync-2026-12-12.json)
+covers kernel and package patch application, device-tree compilation, PON
+profile selection, and signed tcboot packaging with fixture payloads.
+
 ## Linux 6.18.67 update, 2026-12-07
 
 The kernel selector pins Linux 6.18.67 and the published SHA256 of
@@ -169,8 +191,8 @@ make -j2 V=s
 
 ## Validation
 
-See [the current validation record](validation/imm-kernel-6.18.67.json) for the
-kernel-source checksums, per-platform kernel patch results and wireless
+See [the current validation record](validation/imm-main-sync-2026-12-12.json)
+for the kernel-source checksums, per-platform patch results and wireless
 checks. The [initial 6.18.64 record](validation/imm-kernel-6.18.64.json)
 records the branch's creation. Patches are applied in build-system order
 after generic and platform file overlays, using GNU patch with zero fuzz.

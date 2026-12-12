@@ -45,6 +45,31 @@
 		method = "smc";
 	};
 
+	efuse: efuse {
+		compatible = "airoha,an7583-efuse";
+
+		nvmem-layout {
+			compatible = "fixed-layout";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			pon_impedance_valid: pon-impedance-valid@4 {
+				reg = <0x4 0x1>;
+				bits = <5 1>;
+			};
+
+			pon_tx_term: pon-tx-term@f {
+				reg = <0xf 0x1>;
+				bits = <5 2>;
+			};
+
+			pon_rx_impedance: pon-rx-impedance@f {
+				reg = <0xf 0x2>;
+				bits = <7 2>;
+			};
+		};
+	};
+
 	cpus {
 		#address-cells = <1>;
 		#size-cells = <0>;
@@ -260,6 +285,11 @@
 			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW>;
 	};
 
+	pmu {
+		compatible = "arm,cortex-a53-pmu";
+		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_LOW>;
+	};
+
 	thermal-zones {
 		cpu_thermal: cpu-thermal {
 			polling-delay-passive = <1000>;
@@ -383,7 +413,7 @@
 				reg = <0xc8>;
 
 				clocks = <&scuclk AN7583_CLK_MDIO0>;
-				resets = <&scuclk AN7583_MDIO0>;
+				resets = <&scuclk AN7583_MDIO0_RST>;
 			};
 
 			mdio_1: mdio-bus@cc {
@@ -391,7 +421,7 @@
 				reg = <0xcc>;
 
 				clocks = <&scuclk AN7583_CLK_MDIO1>;
-				resets = <&scuclk AN7583_MDIO1>;
+				resets = <&scuclk AN7583_MDIO1_RST>;
 			};
 		};
 
@@ -731,6 +761,24 @@
 			status = "disabled";
 		};
 
+		xpon_mac: ethernet@1fb64000 {
+			compatible = "airoha,an7583-xpon-mac";
+			reg = <0x0 0x1fb64000 0x0 0x3e8>,
+			      <0x0 0x1fb65000 0x0 0xff8>,
+			      <0x0 0x1fb66000 0x0 0x1000>,
+			      <0x0 0x1faf0000 0x0 0x2000>;
+			reg-names = "gpon", "xgpon", "epon", "pon-phy";
+
+			interrupts = <GIC_SPI 42 IRQ_TYPE_LEVEL_HIGH>,
+			             <GIC_SPI 34 IRQ_TYPE_LEVEL_HIGH>;
+			interrupt-names = "mac", "phy";
+
+			pcs-handle = <&pon_pcs>;
+			airoha,scu = <&scuclk>;
+
+			status = "disabled";
+		};
+
 		pon_pcs: pcs@1fa08000 {
 			compatible = "airoha,an7583-pcs-pon";
 			reg = <0x0 0x1fa08000 0x0 0x1000>,
@@ -753,6 +801,10 @@
 			airoha,scu = <&scuclk>;
 
 			#pcs-cells = <0>;
+			nvmem-cells = <&pon_impedance_valid>, <&pon_tx_term>,
+				      <&pon_rx_impedance>;
+			nvmem-cell-names = "pon-impedance-valid", "pon-tx-term",
+					   "pon-rx-impedance";
 		};
 
 		eth_pcs: pcs@1fa09000 {

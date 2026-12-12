@@ -25,12 +25,12 @@ open-source architecture identification.
 
 Signed-off-by: João Mário Domingos <joao.mario@tecnico.ulisboa.pt>
 ---
- drivers/perf/riscv_pmu_sbi.c | 48 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
+ drivers/perf/riscv_pmu_sbi.c | 47 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
 
 --- a/drivers/perf/riscv_pmu_sbi.c
 +++ b/drivers/perf/riscv_pmu_sbi.c
-@@ -1465,6 +1465,48 @@
+@@ -1465,6 +1465,46 @@ static const struct ctl_table sbi_pmu_sy
  	},
  };
  
@@ -72,23 +72,22 @@ Signed-off-by: João Mário Domingos <joao.mario@tecnico.ulisboa.pt>
 +	NULL
 +};
 +
-+static const struct attribute_group pmu_sbi_group = {
-+	.attrs = pmu_sbi_attrs,
-+};
++ATTRIBUTE_GROUPS(pmu_sbi);
 +
  static int pmu_sbi_device_probe(struct platform_device *pdev)
  {
  	struct riscv_pmu *pmu = NULL;
-@@ -1524,6 +1566,12 @@
- 	if (ret)
- 		goto out_destroy;
+@@ -1516,6 +1556,13 @@ static int pmu_sbi_device_probe(struct p
+ 	pmu->event_unmapped = pmu_sbi_event_unmapped;
+ 	pmu->csr_index = pmu_sbi_csr_index;
  
-+	ret = devm_device_add_group(&pdev->dev, &pmu_sbi_group);
++	ret = sysfs_create_group(&pdev->dev.kobj, &pmu_sbi_group);
 +	if (ret) {
 +		dev_err(&pdev->dev, "sysfs creation failed\n");
-+		goto out_unregister;
++		return ret;
 +	}
++	pdev->dev.groups = pmu_sbi_groups;
 +
- 	/* SBI PMU Snapsphot is only available in SBI v2.0 */
- 	if (sbi_v2_available) {
- 		int cpu;
+ 	ret = riscv_pm_pmu_register(pmu);
+ 	if (ret)
+ 		goto out_destroy;

@@ -1,0 +1,125 @@
+{
+  "name": "op-source",
+  "repository": "RoyTsang27/opsource-temp",
+  "kernel": "6.18.67",
+  "kernel_sha256": "5101aecb9198c8153f6915b5f5186333b8e5f01b7f19ae465f39c14dc3a0a54c",
+  "source": {
+    "url": "https://github.com/openwrt/openwrt",
+    "branch": "main",
+    "commit": "de933ffecbf4f8be32bcc78d5e26170c1317245a"
+  },
+  "default_devices": [
+    "ax3000t",
+    "tr3000",
+    "tr1200"
+  ],
+  "devices": {
+    "ax3000t": {
+      "name": "Xiaomi Mi Router AX3000T (stock layout)",
+      "target": "mediatek",
+      "subtarget": "filogic",
+      "profile": "xiaomi_mi-router-ax3000t",
+      "dts": "mt7981b-xiaomi-mi-router-ax3000t",
+      "compatible": "xiaomi,mi-router-ax3000t"
+    },
+    "ax3000t-ubootmod": {
+      "name": "Xiaomi Mi Router AX3000T (OpenWrt U-Boot layout)",
+      "target": "mediatek",
+      "subtarget": "filogic",
+      "profile": "xiaomi_mi-router-ax3000t-ubootmod",
+      "dts": "mt7981b-xiaomi-mi-router-ax3000t-ubootmod",
+      "compatible": "xiaomi,mi-router-ax3000t-ubootmod"
+    },
+    "tr3000": {
+      "name": "Cudy TR3000 v1 (stock layout)",
+      "target": "mediatek",
+      "subtarget": "filogic",
+      "profile": "cudy_tr3000-v1",
+      "dts": "mt7981b-cudy-tr3000-v1",
+      "compatible": "cudy,tr3000-v1"
+    },
+    "tr3000-256mb": {
+      "name": "Cudy TR3000 256MB v1 (stock layout)",
+      "target": "mediatek",
+      "subtarget": "filogic",
+      "profile": "cudy_tr3000-256mb-v1",
+      "dts": "mt7981b-cudy-tr3000-256mb-v1",
+      "compatible": "cudy,tr3000-256mb-v1"
+    },
+    "tr3000-ubootmod": {
+      "name": "Cudy TR3000 v1 (OpenWrt U-Boot layout)",
+      "target": "mediatek",
+      "subtarget": "filogic",
+      "profile": "cudy_tr3000-v1-ubootmod",
+      "dts": "mt7981b-cudy-tr3000-v1-ubootmod",
+      "compatible": "cudy,tr3000-v1-ubootmod"
+    },
+    "tr1200": {
+      "name": "Cudy TR1200 v1",
+      "target": "ramips",
+      "subtarget": "mt76x8",
+      "profile": "cudy_tr1200-v1",
+      "dts": "mt7628an_cudy_tr1200-v1",
+      "compatible": "cudy,tr1200-v1"
+    },
+    "xg-040g-md-tcboot": {
+      "name": "Nokia XG-040G-MD (tcboot)",
+      "target": "airoha",
+      "subtarget": "an7581",
+      "profile": "nokia_xg-040g-md-tcboot",
+      "dts": "an7581-nokia_xg-040g-md-tcboot",
+      "compatible": "nokia,xg-040g-md-tcboot",
+      "factory_image": true
+    },
+    "xg-140g-tf-tcboot": {
+      "name": "Nokia XG-140G-TF (tcboot)",
+      "target": "airoha",
+      "subtarget": "an7581",
+      "profile": "nokia_xg-140g-tf-tcboot",
+      "dts": "an7581-nokia_xg-140g-tf-tcboot",
+      "compatible": "nokia,xg-140g-tf-tcboot",
+      "factory_image": true
+    },
+    "sk-d840n": {
+      "name": "Skyworth SK-D840N (native241 layout)",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "skyworth_sk-d840n",
+      "dts": "zx279133-sk-d840n",
+      "compatible": "skyworth,sk-d840n",
+      "kernel": "6.18.60",
+      "board_source": {
+        "url": "https://github.com/woodnaonly/zx279133-ponwrt-build.git",
+        "commit": "7995c29197b8dc47d9282892520693cf060cb964"
+      },
+      "kernel_source": {
+        "url": "https://github.com/cnjn/linux-mainline-zte-zxslc-sr1010.git",
+        "commit": "96e5a2413524742e177e383fe523ef21de5ed238"
+      }
+    },
+    "sg350h": {
+      "name": "STAR SG350H (RAM boot)",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "star_sg350h",
+      "dts": "zx279133-star-sg350h",
+      "compatible": "star,sg350h",
+      "kernel": "6.18.60",
+      "board_source": {
+        "url": "https://github.com/woodnaonly/zx279133-ponwrt-build.git",
+        "commit": "7995c29197b8dc47d9282892520693cf060cb964"
+      },
+      "kernel_source": {
+        "url": "https://github.com/cnjn/linux-mainline-zte-zxslc-sr1010.git",
+        "commit": "96e5a2413524742e177e383fe523ef21de5ed238"
+      }
+    }
+  },
+  "visibility": "public",
+  "distribution": "OpenWrt",
+  "derived_from": {
+    "url": "https://github.com/tdsafgen1888asd/Device-Build",
+    "branch": "main",
+    "commit": "db96277fbc98282751cb1d70b83bc1cd8156eb4d"
+  }
+}

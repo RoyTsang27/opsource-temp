@@ -9,6 +9,9 @@ DHCP server and refuse the address if they get a reply.
 When proxyarp is enabled, they would go into a loop of requesting an address
 and then NAKing it again.
 
+Refresh for Linux 6.18.58, which snapshots the neighbour hardware address
+into ha before the FDB lookup. Use that snapshot for the comparison too.
+
 Link: https://github.com/openwrt/openwrt/issues/14309
 Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
@@ -21,7 +24,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  			    br_is_neigh_suppress_enabled(dst, vid)) {
 -				if (!vid)
 +				replied = true;
-+				if (!memcmp(n->ha, sha, dev->addr_len))
++				if (!memcmp(ha, sha, dev->addr_len))
 +					replied = false;
 +				else if (!vid)
  					br_arp_send(br, p, skb->dev, sip, tip,

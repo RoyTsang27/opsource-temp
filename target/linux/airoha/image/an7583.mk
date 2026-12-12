@@ -1,16 +1,14 @@
 define Build/an7583-preloader
   $(STAGING_DIR_HOST)/bin/fiptool create \
 		--tb-fw $(STAGING_DIR_IMAGE)/an7583-bl2.bin \
-		$(STAGING_DIR_IMAGE)/an7583_$1-bl2.fip
-  cat $(STAGING_DIR_IMAGE)/an7583_$1-bl2.fip >> $@
+		$@
 endef
 
 define Build/an7583-bl31-uboot
   $(STAGING_DIR_HOST)/bin/fiptool create \
 		--soc-fw $(STAGING_DIR_IMAGE)/an7583-bl31.lzma \
 		--nt-fw $(STAGING_DIR_IMAGE)/an7583_$1-u-boot.lzma \
-		$(STAGING_DIR_IMAGE)/an7583_$1-bl31-u-boot.fip
-  cat $(STAGING_DIR_IMAGE)/an7583_$1-bl31-u-boot.fip >> $@
+		$@
 endef
 
 define Device/FitImageLzma
@@ -47,7 +45,7 @@ define Device/nokia_xg-040g-mf-common
 	kmod-regulator-userspace-consumer kmod-usb-ledtrig-usbport
 endef
 
-define Device/nokia_xg-040g-mf
+define Device/nokia_xg-040g-mf-board
   $(call Device/nokia_xg-040g-mf-common)
   DEVICE_DTS := an7583-nokia_xg-040g-mf
   DEVICE_DTS_CONFIG := config@1
@@ -58,15 +56,15 @@ define Device/nokia_xg-040g-mf
   IMAGE/factory-rootfs.bin := append-ubi | check-size
   IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
 endef
-TARGET_DEVICES += nokia_xg-040g-mf
+$(eval $(call AirohaPonDevice,nokia_xg-040g-mf,kmod-airoha-en7572))
 
-define Device/nokia_xg-040g-mf-ubi
+define Device/nokia_xg-040g-mf-ubi-board
   $(call Device/nokia_xg-040g-mf-common)
   DEVICE_VARIANT := (UBI)
   DEVICE_DTS := an7583-nokia_xg-040g-mf-ubi
   UBOOTENV_IN_UBI := 1
   KERNEL_IN_UBI := 1
-  KERNEL := kernel-bin | gzip
+  KERNEL := kernel-bin | libdeflate-gzip
   KERNEL_INITRAMFS := kernel-bin | lzma | \
 	fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb with-initrd | pad-to 128k
   KERNEL_INITRAMFS_SUFFIX := -recovery.itb
@@ -79,4 +77,4 @@ define Device/nokia_xg-040g-mf-ubi
   ARTIFACT/preloader.bin := an7583-preloader nokia_xg-040g-mf
   ARTIFACTS := bl31-uboot.fip preloader.bin
 endef
-TARGET_DEVICES += nokia_xg-040g-mf-ubi
+$(eval $(call AirohaPonDevice,nokia_xg-040g-mf-ubi,kmod-airoha-en7572))
