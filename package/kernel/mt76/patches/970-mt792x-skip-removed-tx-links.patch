@@ -1,0 +1,25 @@
+Subject: [PATCH] wifi: mt76: mt792x: skip removed MLO TX links
+
+Keep the downstream null checks from the earlier TX RCU backport.
+mac80211 can clear either link before the driver refreshes its WCID.
+
+diff --git a/mt792x_core.c b/mt792x_core.c
+index a7e580d..904ceb4 100644
+--- a/mt792x_core.c
++++ b/mt792x_core.c
+@@ -232,9 +232,13 @@ void mt792x_tx(struct ieee80211_hw *hw, struct ieee80211_tx_control *control,
+ 
+ 		link_id = wcid->link_id;
+ 		conf = rcu_dereference(vif->link_conf[link_id]);
+-		memcpy(hdr->addr2, conf->addr, ETH_ALEN);
+-
+ 		link_sta = rcu_dereference(control->sta->link[link_id]);
++		if (!conf || !link_sta) {
++			ieee80211_free_txskb(hw, skb);
++			goto unlock;
++		}
++
++		memcpy(hdr->addr2, conf->addr, ETH_ALEN);
+ 		memcpy(hdr->addr1, link_sta->addr, ETH_ALEN);
+ 
+ 		if (vif->type == NL80211_IFTYPE_STATION)

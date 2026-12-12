@@ -1,4 +1,4 @@
-Subject: [PATCH 4/6] wifi: mt76: mt7915: complete truncated TX-free events
+Subject: [PATCH] wifi: mt76: mt7915: complete truncated TX-free events
 
 Reuse the supplied RC1 fix: validate the fixed TX-free header and complete
 entries before reading them. On truncation, drain the local free list and
@@ -7,7 +7,6 @@ Also cap the two packed v3 IDs by the number of completions left so
 a malformed final word cannot release an extra token.
 
 diff --git a/mt7915/mac.c b/mt7915/mac.c
-index 29494fa..d699bc9 100644
 --- a/mt7915/mac.c
 +++ b/mt7915/mac.c
 @@ -933,19 +933,24 @@ static void
@@ -29,9 +28,9 @@ index 29494fa..d699bc9 100644
 +	u32 txd;
  	__le32 *cur_info;
  
- 	mt7915_mac_tx_free_prepare(dev);
 +	if (unlikely(len < 0 || (size_t)len < sizeof(*free)))
-+		goto out;
++		return;
+ 	mt7915_mac_tx_free_prepare(dev);
 +	tx_info = (__le32 *)(data + sizeof(*free));
 +	end = (u8 *)data + len;
 +	txd = le32_to_cpu(free->txd);
@@ -83,9 +82,9 @@ index 29494fa..d699bc9 100644
  	bool wake = false;
  	u8 i, count;
  
- 	mt7915_mac_tx_free_prepare(dev);
 +	if (unlikely(len < 0 || (size_t)len < sizeof(*free)))
-+		goto out;
++		return;
+ 	mt7915_mac_tx_free_prepare(dev);
 +	info = (__le16 *)(data + sizeof(*free));
 +	end = (u8 *)data + len;
  
