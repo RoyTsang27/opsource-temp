@@ -16,10 +16,10 @@ import tarfile
 import tempfile
 
 
-PIN = '0936617dc529ff9da0385221d3fa6de732231177'
+PIN = 'd51a5f8f10cf69823c7a7711f8b856d868edade4'
 UPSTREAM = 'https://github.com/openwrt/mt76'
 PACKAGE = Path('package/kernel/mt76')
-MARKER = '.mt76-security-20261128.json'
+MARKER = '.mt76-security-20261212.json'
 RELEASE = re.compile(rb'^(PKG_RELEASE[ \t]*:?=[ \t]*)([0-9]+)([ \t]*(?:#[^\r\n]*)?\r?)$', re.M)
 
 
