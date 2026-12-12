@@ -71,7 +71,7 @@ tar --zstd -xf "$RUNNER_TEMP/mt76.tar.zst" --strip-components=1 -C "$mt76"
 PATCH='patch --fuzz=0' scripts/patch-kernel.sh "$mt76" package/kernel/mt76/patches
 compiler_includes="$("${CROSS_COMPILE}gcc" -print-file-name=include)"
 includes="-nostdinc -isystem $compiler_includes -I$mt76 -I$backports/backport-include -I$backports/backport-include/uapi -I$backports/include -I$backports/include/uapi"
-includes+=" -include backport/autoconf.h -include backport/backport.h -DCONFIG_MAC80211_MESH -DCONFIG_NL80211_TESTMODE"
+includes+=" -include backport/autoconf.h -include backport/backport.h -DCONFIG_MAC80211_MESH -DCONFIG_MAC80211_DEBUGFS -DCONFIG_NL80211_TESTMODE"
 drivers=(
   CONFIG_MT76_USB=m CONFIG_MT76_SDIO=m
   CONFIG_MT76x02_LIB=m CONFIG_MT76x02_USB=m

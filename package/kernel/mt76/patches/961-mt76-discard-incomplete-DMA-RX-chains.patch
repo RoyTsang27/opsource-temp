@@ -12,7 +12,7 @@ against the poll budget even when no packet can be delivered. Clear
 the discard state when the RX queue is cleaned up.
 
 diff --git a/dma.c b/dma.c
-index a67880a..24fae7a 100644
+index f5203f3..656f2d2 100644
 --- a/dma.c
 +++ b/dma.c
 @@ -473,6 +473,11 @@ mt76_dma_get_rxdmad_c_buf(struct mt76_dev *dev, struct mt76_queue *q,
@@ -53,7 +53,7 @@ index a67880a..24fae7a 100644
  
  		dma_sync_single_for_cpu(dev->dma_dev, t->dma_addr,
  				SKB_WITH_OVERHEAD(q->buf_size),
-@@ -924,6 +927,7 @@ mt76_dma_rx_cleanup(struct mt76_dev *dev, struct mt76_queue *q)
+@@ -926,6 +929,7 @@ mt76_dma_rx_cleanup(struct mt76_dev *dev, struct mt76_queue *q)
  		dev_kfree_skb(q->rx_head);
  		q->rx_head = NULL;
  	}
@@ -61,7 +61,7 @@ index a67880a..24fae7a 100644
  
  	spin_unlock_bh(&q->lock);
  }
-@@ -972,29 +976,20 @@ mt76_dma_rx_reset(struct mt76_dev *dev, enum mt76_rxq_id qid)
+@@ -974,29 +978,20 @@ mt76_dma_rx_reset(struct mt76_dev *dev, enum mt76_rxq_id qid)
  
  static void
  mt76_add_fragment(struct mt76_dev *dev, struct mt76_queue *q, void *data,
@@ -71,13 +71,13 @@ index a67880a..24fae7a 100644
  	struct sk_buff *skb = q->rx_head;
  	struct skb_shared_info *shinfo = skb_shinfo(skb);
 -	int nr_frags = shinfo->nr_frags;
--
--	if (nr_frags < ARRAY_SIZE(shinfo->frags)) {
--		struct page *page = virt_to_head_page(data);
--		int offset = data - page_address(page) + q->buf_offset;
 +	struct page *page = virt_to_head_page(data);
 +	int offset = data - page_address(page) + q->buf_offset;
  
+-	if (nr_frags < ARRAY_SIZE(shinfo->frags)) {
+-		struct page *page = virt_to_head_page(data);
+-		int offset = data - page_address(page) + q->buf_offset;
+-
 -		skb_add_rx_frag(skb, nr_frags, page, offset, len, q->buf_size);
 -	} else {
 -		mt76_put_page_pool_buf(data, allow_direct);
@@ -96,7 +96,7 @@ index a67880a..24fae7a 100644
  }
  
  static int
-@@ -1032,21 +1027,19 @@ mt76_dma_rx_process(struct mt76_dev *dev, struct mt76_queue *q, int budget)
+@@ -1034,21 +1029,19 @@ mt76_dma_rx_process(struct mt76_dev *dev, struct mt76_queue *q, int budget)
  		if (!data)
  			break;
  
@@ -124,7 +124,7 @@ index a67880a..24fae7a 100644
  			goto free_frag;
  
  		if (q->rx_head)
-@@ -1054,15 +1047,15 @@ mt76_dma_rx_process(struct mt76_dev *dev, struct mt76_queue *q, int budget)
+@@ -1056,15 +1049,15 @@ mt76_dma_rx_process(struct mt76_dev *dev, struct mt76_queue *q, int budget)
  		else
  			data_len = SKB_WITH_OVERHEAD(q->buf_size);
  
@@ -146,7 +146,7 @@ index a67880a..24fae7a 100644
  			continue;
  		}
  
-@@ -1080,7 +1073,6 @@ mt76_dma_rx_process(struct mt76_dev *dev, struct mt76_queue *q, int budget)
+@@ -1082,7 +1075,6 @@ mt76_dma_rx_process(struct mt76_dev *dev, struct mt76_queue *q, int budget)
  		*(u32 *)skb->cb = info;
  
  		__skb_put(skb, len);
@@ -154,7 +154,7 @@ index a67880a..24fae7a 100644
  
  		if (more) {
  			q->rx_head = skb;
-@@ -1092,6 +1084,11 @@ mt76_dma_rx_process(struct mt76_dev *dev, struct mt76_queue *q, int budget)
+@@ -1094,6 +1086,11 @@ mt76_dma_rx_process(struct mt76_dev *dev, struct mt76_queue *q, int budget)
  
  free_frag:
  		mt76_put_page_pool_buf(data, allow_direct);
@@ -167,11 +167,11 @@ index a67880a..24fae7a 100644
  
  	mt76_dma_rx_fill(dev, q, true);
 diff --git a/mt76.h b/mt76.h
-index 63ba188..d3eca5a 100644
+index 22f397c..62b5fa5 100644
 --- a/mt76.h
 +++ b/mt76.h
-@@ -259,6 +259,7 @@ struct mt76_queue {
- 	int buf_size;
+@@ -261,6 +261,7 @@ struct mt76_queue {
+ 	int pending;
  	bool stopped;
  	bool blocked;
 +	bool rx_drop;

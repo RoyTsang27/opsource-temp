@@ -1,4 +1,4 @@
-Subject: [PATCH 3/6] wifi: mt76: mt7915: bound MCU events without rejecting semaphore replies
+Subject: [PATCH] wifi: mt76: mt7915: bound MCU events without rejecting semaphore replies
 
 Adapt RC1 event size checks, but keep the 33-byte patch semaphore reply
 accepted by the upstream response parser. Route that reply before using
@@ -6,10 +6,9 @@ the full 36-byte extended header. Linearize before inspecting typed events.
 Check the consumed fields of each unsolicited event before dispatch.
 
 diff --git a/mt7915/mcu.c b/mt7915/mcu.c
-index 659441e..9e64f21 100644
 --- a/mt7915/mcu.c
 +++ b/mt7915/mcu.c
-@@ -430,24 +430,42 @@ mt7915_mcu_rx_ext_event(struct mt7915_dev *dev, struct sk_buff *skb)
+@@ -430,24 +430,39 @@ mt7915_mcu_rx_ext_event(struct mt7915_dev *dev, struct sk_buff *skb)
  {
  	struct mt76_connac2_mcu_rxd *rxd;
  
@@ -41,18 +40,15 @@ index 659441e..9e64f21 100644
  		break;
  	case MCU_EXT_EVENT_BCC_NOTIFY:
 +		if (unlikely(skb->len <
-+			     offsetofend(struct mt7915_mcu_bcc_notify, band_idx)))
++			     offsetofend(struct mt7915_mcu_bcc_notify, omac_idx)))
 +			return;
  		mt7915_mcu_rx_bcc_notify(dev, skb);
  		break;
  	case MCU_EXT_EVENT_PS_SYNC:
-+		if (unlikely(skb->len <
-+			     offsetofend(struct mt7915_mcu_ps_notify, wtbl_higher)))
-+			return;
  		mt7915_mcu_rx_ps_sync(dev, skb);
  		break;
- 	default:
-@@ -460,6 +478,11 @@ mt7915_mcu_rx_unsolicited_event(struct mt7915_dev *dev, struct sk_buff *skb)
+ 	case MCU_EXT_EVENT_WA_TX_STAT:
+@@ -460,6 +475,11 @@ mt7915_mcu_rx_unsolicited_event(struct mt7915_dev *dev, struct sk_buff *skb)
  {
  	struct mt76_connac2_mcu_rxd *rxd;
  
@@ -64,7 +60,7 @@ index 659441e..9e64f21 100644
  	rxd = (struct mt76_connac2_mcu_rxd *)skb->data;
  	switch (rxd->eid) {
  	case MCU_EVENT_EXT:
-@@ -475,7 +498,23 @@ void mt7915_mcu_rx_event(struct mt7915_dev *dev, struct sk_buff *skb)
+@@ -475,7 +495,23 @@ void mt7915_mcu_rx_event(struct mt7915_dev *dev, struct sk_buff *skb)
  {
  	struct mt76_connac2_mcu_rxd *rxd;
  
@@ -85,6 +81,6 @@ index 659441e..9e64f21 100644
 +		return;
 +	}
 +
- 	if ((rxd->ext_eid == MCU_EXT_EVENT_THERMAL_PROTECT ||
- 	     rxd->ext_eid == MCU_EXT_EVENT_FW_LOG_2_HOST ||
- 	     rxd->ext_eid == MCU_EXT_EVENT_ASSERT_DUMP ||
+ 	if (rxd->ext_eid == MCU_EXT_EVENT_THERMAL_PROTECT ||
+ 	    rxd->ext_eid == MCU_EXT_EVENT_FW_LOG_2_HOST ||
+ 	    rxd->ext_eid == MCU_EXT_EVENT_ASSERT_DUMP ||
