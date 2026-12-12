@@ -75,10 +75,10 @@ recovery. The factory image contains an 8 MiB FIT area followed by UBI with
 replaces those three firmware volumes and leaves any existing `ri` and
 `bosa` volumes in place.
 
-The MD retains both USB controllers and defaults to four LAN ports. The
-TF uses its 2.5 GbE port (`lan1`) as WAN and the other three as LAN. These
-profiles cover the firmware layout and Ethernet. Optical PON support needs
-the separate PON integration.
+The MD retains both USB controllers and defaults to four LAN ports. Its
+**with PON** profile also sets up an optical WAN after board data is
+restored. The TF uses its 2.5 GbE port (`lan1`) as WAN and the other three
+as LAN. See the [PonWrt profile guide](../README.PonWrt.md).
 
 The [2026-11-18 tcboot remake](TCBOOT-REMAKE.md) follows the active source used
 by the owner's [XG-040G-MD reference project](https://github.com/xiangtailiang/OpenWrt-for-XG-040G-MD).
