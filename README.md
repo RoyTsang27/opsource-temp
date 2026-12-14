@@ -3,7 +3,7 @@
 # Project ImmortalWrt
 
 The independent [`imm` branch](https://github.com/RoyTsang27/opsource-temp/tree/imm)
-runs Linux 6.18.67. See [source provenance and build instructions](docs/IMM-SOURCE.md)
+runs Linux 6.18.68. See [source provenance and build instructions](docs/IMM-SOURCE.md)
 and [PonWrt device profiles](README.PonWrt.md).
 
 ImmortalWrt is a fork of [OpenWrt](https://openwrt.org), with more packages ported, more devices supported, default optimized profiles and localization modifications for mainland China users.<br/>

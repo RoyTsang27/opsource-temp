@@ -9,13 +9,25 @@ history is separate from the OpenWrt-based
 The branch was first published in [`RoyTsang27/op-source`](https://github.com/RoyTsang27/op-source/tree/imm).
 Updates are published on the [`imm` branch of RoyTsang27/opsource-temp](https://github.com/RoyTsang27/opsource-temp/tree/imm).
 
+## Linux 6.18.68 update, 2026-12-15
+
+The shared kernel and device-build manifest pin Linux 6.18.68 and the
+published SHA256 of `linux-6.18.68.tar.xz`. The update carries the
+timestamp-provider locking rule into the PHY detach backport and refreshes
+the ath79 IPv6 alignment, Broadcom DWC3, and MediaTek HDMI patches.
+[Main kernel update](https://github.com/RoyTsang27/opsource-temp/commit/6c4b178e1161caf811e65b0a74d8f223cb6b2723).
+[Linux 6.18.68 changelog](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.68).
+
+The Skyworth SK-D840N and STAR SG350H profiles use their external vendor
+Linux 6.18.60 tree. [6.18.68 validation](validation/imm-kernel-6.18.68.json).
+
 ## Main source sync, 2026-12-12
 
-The current source incorporates
+The December 12 sync incorporated
 [ImmortalWrt's official source sync of 2026-12-10](https://github.com/immortalwrt/immortalwrt/commit/3fa0682adfb7909da58c5e5431b56f884b7575a0)
 and the downstream changes through
 [`opsource-temp/main` at `3bf102d8`](https://github.com/RoyTsang27/opsource-temp/commit/3bf102d8cbd3783435bf888217776977ade6b5b7).
-The generic kernel stays at 6.18.67, and builds use ImmortalWrt feeds.
+That sync used Linux 6.18.67 and the ImmortalWrt feeds.
 
 - Add 17 paired Airoha profiles with optional PON, including the Nokia MD
   tcboot layout. The MD and TF tcboot images retain their FIT prefix and
@@ -191,7 +203,7 @@ make -j2 V=s
 
 ## Validation
 
-See [the current validation record](validation/imm-main-sync-2026-12-12.json)
+See [the current validation record](validation/imm-kernel-6.18.68.json)
 for the kernel-source checksums, per-platform patch results and wireless
 checks. The [initial 6.18.64 record](validation/imm-kernel-6.18.64.json)
 records the branch's creation. Patches are applied in build-system order
