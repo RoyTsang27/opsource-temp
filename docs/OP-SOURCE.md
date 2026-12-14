@@ -11,8 +11,8 @@
 | Customization reference | `tdsafgen1888asd/Device-Build`, branch `main` |
 | Reference commit | `db96277fbc98282751cb1d70b83bc1cd8156eb4d` |
 | Import date | 2026-10-13, Asia/Shanghai |
-| Kernel | Linux 6.18.67 |
-| Kernel archive SHA256 | `5101aecb9198c8153f6915b5f5186333b8e5f01b7f19ae465f39c14dc3a0a54c` |
+| Kernel | Linux 6.18.68 |
+| Kernel archive SHA256 | `9d7f704852de64d324b3583de3c639762895dfb4a00ef788a7109ac6591e340b` |
 
 The source is an independent snapshot of the official OpenWrt tree with the
 listed customizations. Upstream history is available at the recorded base
@@ -27,7 +27,7 @@ The [2026-11-06 upstream security audit](UPSTREAM-SECURITY-2026-11-06.md)
 records the earlier kernel updates and selected package fixes. The
 [Linux 6.18.63 migration kit](../updates/kernel-6.18.63/) covers the earlier
 6.18.63 kernel and mt76 update from an op-source 6.18.60 build directory.
-The [6.18.67 update](#linux-61867-2026-12-07) records patch compatibility and local regression checks.
+The [6.18.68 update](#linux-61868-2026-12-15) records patch compatibility and local regression checks.
 
 ## Device-Build customizations
 
@@ -575,4 +575,27 @@ suite passed 101 tests and skipped 2.
 
 The kernel patch checks used files from the verified Linux 6.18.64 archive
 with checksum-verified stable increments through 6.18.67. A complete Linux
+firmware build and hardware boot remain unverified.
+
+## Linux 6.18.68, 2026-12-15
+
+Linux 6.18.68 is the shared OpenWrt kernel. STAR SG350H and Skyworth SK-D840N
+use their separately pinned ZX279133 kernel at 6.18.60. The stable release
+includes fixes for connection tracking, PHY teardown, and STMMAC checksum
+capability reporting.
+[Linux 6.18.68 changelog](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.68)
+
+The PHY detach backport preserves the stable kernel's timestamp-provider
+locking rule. The ath79 IPv6 alignment, Broadcom DWC3, and MediaTek HDMI
+patches were refreshed for the updated source.
+[OpenWrt kernel update proposal](https://github.com/openwrt/openwrt/pull/27523)
+
+Local preflight applied all 45 kernel patch stacks and the mac80211 and
+mt76 patch series without fuzz or rejects. AArch64 and MIPS compiler probes
+checked the mac80211 WEXT caller. The preflight compiled 25 device trees,
+including 13 from the PonWrt port, and validated four Nokia tcboot packaging
+fixtures. The regression suite passed 101 tests and skipped 2.
+
+The kernel patch checks used files from the verified Linux 6.18.64 archive
+with checksum-verified stable increments through 6.18.68. A complete Linux
 firmware build and hardware boot remain unverified.

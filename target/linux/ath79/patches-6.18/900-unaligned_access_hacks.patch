@@ -631,9 +631,9 @@ SVN-Revision: 35130
 -};
 +} __attribute__((packed, aligned(2)));
  
- /*
-  * Jumbo payload option, as described in RFC 2675 2.
-@@ -651,8 +651,8 @@ static inline void __ipv6_addr_set_half(
+ #define	IP6_MF		0x0001
+ #define	IP6_OFFSET	0xFFF8
+@@ -574,8 +574,8 @@ static inline void __ipv6_addr_set_half(
  	}
  #endif
  #endif
