@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-15",
+  "kernel": "7.3.9",
+  "kernel_archive_sha256": "0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae",
+  "checksum_source": "https://cdn.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc",
+  "source_verification": {
+    "method": "Apply the official stable increments to verified Linux 7.3.7 patch inputs",
+    "incremental_checksum_source": "https://cdn.kernel.org/pub/linux/kernel/v7.x/incr/sha256sums.asc",
+    "increments": [
+      {
+        "incremental_update": "https://cdn.kernel.org/pub/linux/kernel/v7.x/incr/patch-7.3.7-8.xz",
+        "incremental_sha256": "21be144ee797490f60596f642ece112ee0b15f287bbcf3323fb68f0641982308",
+        "updated_patch_inputs": 17,
+        "git_blob_hashes_verified": 17
+      },
+      {
+        "incremental_update": "https://cdn.kernel.org/pub/linux/kernel/v7.x/incr/patch-7.3.8-9.xz",
+        "incremental_sha256": "d46074599e26a35fcf8b7490d3cb80b4206720061851f24d2eb5a619b61265f2",
+        "updated_patch_inputs": 24,
+        "git_blob_hashes_verified": 24
+      }
+    ]
+  },
+  "patch_stacks": [
+    {
+      "target": "airoha",
+      "status": "passed",
+      "generic_patches": 269,
+      "target_patches": 60
+    },
+    {
+      "target": "mediatek",
+      "status": "passed",
+      "generic_patches": 269,
+      "target_patches": 118
+    },
+    {
+      "target": "ramips",
+      "status": "passed",
+      "generic_patches": 269,
+      "target_patches": 41
+    }
+  ],
+  "patch_application_fuzz": 0,
+  "target_versions": [
+    {
+      "target": "mediatek/filogic",
+      "kernel": "7.3.9"
+    },
+    {
+      "target": "ramips/mt76x8",
+      "kernel": "7.3.9"
+    },
+    {
+      "target": "airoha/an7581",
+      "kernel": "7.3.9"
+    },
+    {
+      "target": "airoha/an7583",
+      "kernel": "7.3.9"
+    },
+    {
+      "target": "airoha/en7523",
+      "kernel": "7.3.9"
+    }
+  ],
+  "focused_tests": {
+    "device_build": 10,
+    "kernel_build_compat": 7,
+    "wed_boot": 7,
+    "an8855_link": 2,
+    "kernel_defaults": 6,
+    "total_passed": 32
+  },
+  "prepared_airoha_kernel_invariants": "passed",
+  "limits": [
+    "Firmware compilation and physical boot remain unverified."
+  ]
+}

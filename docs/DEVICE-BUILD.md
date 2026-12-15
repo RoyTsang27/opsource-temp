@@ -11,7 +11,7 @@ Interactive configuration prepares the complete standard feed catalog. See
 package choices, and for preserving custom feeds in existing checkouts.
 
 The experimental `test-flight` branch pins `mediatek/filogic` and
-`ramips/mt76x8` and Airoha AN7581/AN7583/EN7523 to Linux 7.3.7. The generic 7.3 configuration and patch stack
+`ramips/mt76x8` and Airoha AN7581/AN7583/EN7523 to Linux 7.3.9. The generic 7.3 configuration and patch stack
 come from [the OpenWrt development
 branch](https://github.com/graysky2/openwrt/tree/30c0d891b6103695e614de575814a67016973cf7).
 The target-specific stacks were rebased from the original 6.18.56 source.
@@ -39,7 +39,7 @@ The default mt76 package is pinned to upstream revision
 Its source archive SHA256 is
 `3a3844097e66021f21f0ec8508cb740ef6536a2243f74c47fd5a898edb26839f`.
 
-The 7.3.7 checks verified the official incremental update, applied all
+The 7.3.9 checks verified the official incremental updates, applied all
 three target patch stacks and confirmed the selected kernel for all five
 subtargets. Earlier checks compiled all six device trees, and the three
 default device firmwares completed compilation and image checks on 7.3.4.
@@ -114,11 +114,11 @@ the unpatched source and passes with the correction. MediaTek device CI runs
 these checks after kernel preparation. To run them separately:
 
 ```sh
-WED_TEST_KERNEL=build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-7.3.7 \
+WED_TEST_KERNEL=build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-7.3.9 \
   python3 -m unittest discover -s tests -p test_wed_boot.py -v
 ```
 
-The WED patches apply to Linux 7.3.7 without fuzz. These checks do not perform
+The WED patches apply to Linux 7.3.9 without fuzz. These checks do not perform
 a firmware build or a physical boot test. Rebuild the AX3000T firmware from
 the corrected source; already generated images do not contain this fix.
 

@@ -1,8 +1,8 @@
 {
   "name": "Device Build",
   "repository": "RoyTsang27/opsource-temp",
-  "kernel": "7.3.7",
-  "kernel_sha256": "c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d",
+  "kernel": "7.3.9",
+  "kernel_sha256": "0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae",
   "source": {
     "url": "https://github.com/RoyTsang27/ponwrt-test-build",
     "branch": "codex/security-audit",
