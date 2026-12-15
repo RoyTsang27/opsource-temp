@@ -1,0 +1,120 @@
+From: op-source maintainers
+Subject: [PATCH] wifi: mac80211: support mt76 MSCS RX eligibility
+
+Keep the RX status API in sync with mt76 d51a5f8f. Carry the driver
+mark for decapsulated frames into the same MSCS eligibility check used
+for native 802.11 frames. Preserve the mark on A-MSDU subframes so
+ineligible frames do not change the learned priority.
+
+Adapt OpenWrt commits 2ef7ff026b9e and 45e71a7c417b to the carried
+Backports 7.2 patch series.
+
+---
+--- a/include/net/mac80211.h
++++ b/include/net/mac80211.h
+@@ -1641,7 +1641,8 @@
+  *	in &struct ieee80211_rx_status.  Note that if this value isn't
+  *	known the frame shouldn't be reported.
+  * @RX_FLAG_8023: the frame has an 802.3 header (decap offload performed by
+- *	hardware or driver)
++ *	hardware or driver). A driver supporting MSCS sets the user priority and
++ *	&ieee80211_rx_status.no_flow_learn where it applies.
+  * @RX_FLAG_RADIOTAP_VHT: VHT radiotap data is present
+  */
+ enum mac80211_rx_flags {
+@@ -1770,6 +1771,9 @@
+  *	is set only when connection is MLO.
+  * @link_id: id of the link used to receive the packet. This is used along with
+  *	@link_valid.
++ * @no_flow_learn: MSCS skips flow learning for this frame. Drivers that
++ *	support MSCS set this on decapsulated non-QoS Data frames, frames of
++ *	a traffic stream (TID 8 to 15), and No Ack frames.
+  */
+ struct ieee80211_rx_status {
+ 	u64 mactime;
+@@ -1809,7 +1813,7 @@
+ 	u8 chains;
+ 	s8 chain_signal[IEEE80211_MAX_CHAINS];
+ 	u8 zero_length_psdu_type;
+-	u8 link_valid:1, link_id:4;
++	u8 link_valid:1, link_id:4, no_flow_learn:1;
+ };
+ 
+ static_assert(sizeof(struct ieee80211_rx_status) <= sizeof_field(struct sk_buff, cb));
+--- a/net/mac80211/ieee80211_i.h
++++ b/net/mac80211/ieee80211_i.h
+@@ -210,6 +210,7 @@
+  * @IEEE80211_RX_AMSDU: a-MSDU packet
+  * @IEEE80211_RX_MALFORMED_ACTION_FRM: action frame is malformed
+  * @IEEE80211_RX_DEFERRED_RELEASE: frame was subjected to receive reordering
++ * @IEEE80211_RX_NO_FLOW_LEARN: MSCS skips flow learning for this frame
+  *
+  * These are per-frame flags that are attached to a frame in the
+  * @rx_flags field of &struct ieee80211_rx_status.
+@@ -218,6 +219,7 @@
+ 	IEEE80211_RX_AMSDU			= BIT(3),
+ 	IEEE80211_RX_MALFORMED_ACTION_FRM	= BIT(4),
+ 	IEEE80211_RX_DEFERRED_RELEASE		= BIT(5),
++	IEEE80211_RX_NO_FLOW_LEARN		= BIT(6),
+ };
+ 
+ /**
+--- a/net/mac80211/rx.c
++++ b/net/mac80211/rx.c
+@@ -1000,6 +1000,10 @@
+ 		tid = *qc & IEEE80211_QOS_CTL_TID_MASK;
+ 		if (*qc & IEEE80211_QOS_CTL_A_MSDU_PRESENT)
+ 			status->rx_flags |= IEEE80211_RX_AMSDU;
++		if (tid >= IEEE80211_NUM_UPS ||
++		    (*qc & IEEE80211_QOS_CTL_ACK_POLICY_MASK) ==
++		    IEEE80211_QOS_CTL_ACK_POLICY_NOACK)
++			status->rx_flags |= IEEE80211_RX_NO_FLOW_LEARN;
+ 
+ 		seqno_idx = tid;
+ 		security_idx = tid;
+@@ -1019,6 +1023,7 @@
+ 		security_idx = 0;
+ 		if (ieee80211_is_mgmt(hdr->frame_control))
+ 			security_idx = IEEE80211_NUM_TIDS;
++		status->rx_flags |= IEEE80211_RX_NO_FLOW_LEARN;
+ 		tid = 0;
+ 	}
+ 
+@@ -3255,6 +3260,8 @@
+ 	struct sk_buff_head frame_list;
+ 	struct ethhdr ethhdr;
+ 	const u8 *check_da = ethhdr.h_dest, *check_sa = ethhdr.h_source;
++	u8 no_learn = IEEE80211_SKB_RXCB(skb)->rx_flags &
++		      IEEE80211_RX_NO_FLOW_LEARN;
+ 
+ 	if (unlikely(ieee80211_has_a4(hdr->frame_control))) {
+ 		check_da = NULL;
+@@ -3313,6 +3320,7 @@
+ 
+ 	while (!skb_queue_empty(&frame_list)) {
+ 		rx->skb = __skb_dequeue(&frame_list);
++		IEEE80211_SKB_RXCB(rx->skb)->rx_flags |= no_learn;
+ 
+ 		switch (ieee80211_rx_mesh_data(rx->sdata, rx->sta, rx->skb)) {
+ 		case RX_QUEUED:
+@@ -5101,6 +5109,8 @@
+ 	u64_stats_inc(&stats->msdu[rx->seqno_idx]);
+ 	u64_stats_update_end(&stats->syncp);
+ 
++	if (status->no_flow_learn)
++		status->rx_flags |= IEEE80211_RX_NO_FLOW_LEARN;
+ 	ieee80211_flow_learn(rx);
+ 
+ 	if (fast_rx->internal_forward) {
+--- a/net/mac80211/scs.c
++++ b/net/mac80211/scs.c
+@@ -584,7 +584,8 @@
+ 	    sdata->vif.type != NL80211_IFTYPE_AP_VLAN)
+ 		return;
+ 
+-	if (up > 7 || is_multicast_ether_addr(eth->h_dest))
++	if (up > 7 || is_multicast_ether_addr(eth->h_dest) ||
++	    IEEE80211_SKB_RXCB(rx->skb)->rx_flags & IEEE80211_RX_NO_FLOW_LEARN)
+ 		return;
+ 
+ 	list_for_each_entry_rcu(mscs, &rx->sta->mscs, list) {
