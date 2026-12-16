@@ -112,7 +112,7 @@ Signed-off-by: pbs05 <27010143+pbs05@users.noreply.github.com>
 +	if (ret)
 +		return ret;
 +
-+	port->interface = rx_interface;
++	priv->interface = rx_interface;
 +	priv->pon_mode = mode;
 +	/* The optical frontend supplies both electrical settings before PMA bring-up. */
 +	ret = regmap_write(priv->pcs_pma[port->index],
@@ -160,7 +160,7 @@ Signed-off-by: pbs05 <27010143+pbs05@users.noreply.github.com>
 +	if (mode > AIROHA_PCS_PON_MODE_EPON_10G_10G)
 +		return -EINVAL;
 +
-+	ret = priv->data->pon_retrain_rx(priv, port->index, port->interface);
++	ret = priv->data->pon_retrain_rx(priv, port->index, priv->interface);
 +	if (ret && ret != -EIO)
 +		return ret;
 +	if (ret == -EIO)

@@ -291,14 +291,7 @@ Signed-off-by: pbs05 <27010143+pbs05@users.noreply.github.com>
  	err = airoha_set_vip_for_gdm_port(dev, true);
  	if (err)
  		return err;
-@@ -2228,12 +2392,31 @@
- 	if (!airoha_is_lan_gdm_dev(dev) &&
- 	    airoha_ppe_is_enabled(qdma->eth, 1))
- 		pse_port = FE_PSE_PORT_PPE2;
--	airoha_set_gdm_port_fwd_cfg(qdma->eth, REG_GDM_FWD_CFG(port->id),
-+	airoha_set_gdm_port_fwd_cfg(qdma->qdma->eth, REG_GDM_FWD_CFG(port->id),
- 				    pse_port);
- 
+@@ -2234,6 +2398,25 @@
  	if (netdev->features & NETIF_F_LRO)
  		airoha_dev_lro_enable(dev);
  
