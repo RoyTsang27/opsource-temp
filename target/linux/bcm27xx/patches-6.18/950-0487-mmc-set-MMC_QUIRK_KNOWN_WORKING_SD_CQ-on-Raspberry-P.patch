@@ -16,9 +16,9 @@ Signed-off-by: Jonathan Bell <jonathan@raspberrypi.com>
 
 --- a/drivers/mmc/core/card.h
 +++ b/drivers/mmc/core/card.h
-@@ -95,6 +95,7 @@ struct mmc_fixup {
- #define CID_MANFID_KINGSTON     0x70
+@@ -96,6 +96,7 @@
  #define CID_MANFID_HYNIX	0x90
+ #define CID_MANFID_ISSI		0x9D
  #define CID_MANFID_KINGSTON_SD	0x9F
 +#define CID_MANFID_LONGSYS_SD	0xAD
  #define CID_MANFID_NUMONYX	0xFE
@@ -26,7 +26,7 @@ Signed-off-by: Jonathan Bell <jonathan@raspberrypi.com>
  #define END_FIXUP { NULL }
 --- a/drivers/mmc/core/quirks.h
 +++ b/drivers/mmc/core/quirks.h
-@@ -82,6 +82,12 @@ static const struct mmc_fixup __maybe_un
+@@ -82,6 +82,12 @@
  		   0, -1ull, SDIO_ANY_ID, SDIO_ANY_ID, add_quirk_sd,
  		   MMC_QUIRK_BROKEN_SD_CACHE, EXT_CSD_REV_ANY),
  

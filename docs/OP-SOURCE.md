@@ -11,8 +11,8 @@
 | Customization reference | `tdsafgen1888asd/Device-Build`, branch `main` |
 | Reference commit | `db96277fbc98282751cb1d70b83bc1cd8156eb4d` |
 | Import date | 2026-10-13, Asia/Shanghai |
-| Kernel | Linux 6.18.68 |
-| Kernel archive SHA256 | `9d7f704852de64d324b3583de3c639762895dfb4a00ef788a7109ac6591e340b` |
+| Kernel | Linux 6.18.70 |
+| Kernel archive SHA256 | `92226180b2aebb92a50e71842f84d94d032ac5bbca38adbb9fd975ddeba4c31c` |
 
 The source is an independent snapshot of the official OpenWrt tree with the
 listed customizations. Upstream history is available at the recorded base
@@ -27,7 +27,7 @@ The [2026-11-06 upstream security audit](UPSTREAM-SECURITY-2026-11-06.md)
 records the earlier kernel updates and selected package fixes. The
 [Linux 6.18.63 migration kit](../updates/kernel-6.18.63/) covers the earlier
 6.18.63 kernel and mt76 update from an op-source 6.18.60 build directory.
-The [6.18.68 update](#linux-61868-2026-12-15) records patch compatibility and local regression checks.
+The [6.18.70 update](#linux-61870-2026-12-20) records changes to the shared kernel patch stack.
 
 ## Device-Build customizations
 
@@ -599,3 +599,18 @@ fixtures. The regression suite passed 101 tests and skipped 2.
 The kernel patch checks used files from the verified Linux 6.18.64 archive
 with checksum-verified stable increments through 6.18.68. A complete Linux
 firmware build and hardware boot remain unverified.
+
+## Linux 6.18.70, 2026-12-20
+
+The shared OpenWrt kernel moves to Linux 6.18.70. STAR SG350H and Skyworth
+SK-D840N use the separately pinned ZX279133 kernel at 6.18.60.
+
+The update removes local xHCI, Armada 3700 PHY, RTL9300 I²C, and JMicron AHCI
+patches covered by Linux 6.18.69. It refreshes the carried execmem, Raspberry
+Pi MMC and V3D, MediaTek SPI NAND, and RTL9300 I²C patches against 6.18.70.
+See the [6.18.69 changelog](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.69)
+and [6.18.70 changelog](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.70).
+
+Local checks verified the kernel.org archive checksum and applied all 46
+shared kernel patch stacks without fuzz or rejects. The regression suite passed
+101 tests and skipped 2. Full firmware builds and hardware tests are pending.

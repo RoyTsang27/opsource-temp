@@ -29,7 +29,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
 
 --- a/drivers/gpu/drm/v3d/Makefile
 +++ b/drivers/gpu/drm/v3d/Makefile
-@@ -14,7 +14,8 @@ v3d-y := \
+@@ -14,7 +14,8 @@
  	v3d_sched.o \
  	v3d_sysfs.o \
  	v3d_submit.o \
@@ -41,7 +41,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  
 --- a/drivers/gpu/drm/v3d/v3d_debugfs.c
 +++ b/drivers/gpu/drm/v3d/v3d_debugfs.c
-@@ -96,7 +96,11 @@ static int v3d_v3d_debugfs_regs(struct s
+@@ -96,7 +96,11 @@
  	struct drm_debugfs_entry *entry = m->private;
  	struct drm_device *dev = entry->dev;
  	struct v3d_dev *v3d = to_v3d_dev(dev);
@@ -54,7 +54,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  
  	for (i = 0; i < ARRAY_SIZE(v3d_hub_reg_defs); i++) {
  		const struct v3d_reg_def *def = &v3d_hub_reg_defs[i];
-@@ -138,6 +142,8 @@ static int v3d_v3d_debugfs_regs(struct s
+@@ -138,6 +142,8 @@
  		}
  	}
  
@@ -63,7 +63,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  	return 0;
  }
  
-@@ -147,7 +153,11 @@ static int v3d_v3d_debugfs_ident(struct
+@@ -147,7 +153,11 @@
  	struct drm_device *dev = entry->dev;
  	struct v3d_dev *v3d = to_v3d_dev(dev);
  	u32 ident0, ident1, ident2, ident3, cores;
@@ -76,7 +76,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  
  	ident0 = V3D_READ(V3D_HUB_IDENT0);
  	ident1 = V3D_READ(V3D_HUB_IDENT1);
-@@ -206,6 +216,8 @@ static int v3d_v3d_debugfs_ident(struct
+@@ -206,6 +216,8 @@
  		}
  	}
  
@@ -85,7 +85,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  	return 0;
  }
  
-@@ -233,6 +245,11 @@ static int v3d_measure_clock(struct seq_
+@@ -233,6 +245,11 @@
  	uint32_t cycles;
  	int core = 0;
  	int measure_ms = 1000;
@@ -97,7 +97,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  
  	if (v3d->ver >= V3D_GEN_41) {
  		int cycle_count_reg = V3D_PCTR_CYCLE_COUNT(v3d->ver);
-@@ -252,6 +269,8 @@ static int v3d_measure_clock(struct seq_
+@@ -252,6 +269,8 @@
  	msleep(measure_ms);
  	cycles = V3D_CORE_READ(core, V3D_PCTR_0_PCTR0);
  
@@ -108,7 +108,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  		   cycles / (measure_ms * 1000),
 --- a/drivers/gpu/drm/v3d/v3d_drv.c
 +++ b/drivers/gpu/drm/v3d/v3d_drv.c
-@@ -63,6 +63,7 @@ static int v3d_get_param_ioctl(struct dr
+@@ -63,6 +63,7 @@
  		[DRM_V3D_PARAM_V3D_CORE0_IDENT1] = V3D_CTL_IDENT1,
  		[DRM_V3D_PARAM_V3D_CORE0_IDENT2] = V3D_CTL_IDENT2,
  	};
@@ -116,7 +116,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  
  	if (args->pad != 0)
  		return -EINVAL;
-@@ -79,12 +80,19 @@ static int v3d_get_param_ioctl(struct dr
+@@ -79,12 +80,19 @@
  		if (args->value != 0)
  			return -EINVAL;
  
@@ -136,7 +136,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  		return 0;
  	}
  
-@@ -299,36 +307,6 @@ static const struct of_device_id v3d_of_
+@@ -299,36 +307,6 @@
  };
  MODULE_DEVICE_TABLE(of, v3d_of_match);
  
@@ -173,7 +173,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  static int
  map_regs(struct v3d_dev *v3d, void __iomem **regs, const char *name)
  {
-@@ -412,19 +390,26 @@ static int v3d_platform_drm_probe(struct
+@@ -412,19 +390,26 @@
  	if (ret)
  		goto dma_free;
  
@@ -184,8 +184,9 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
 +	if (ret)
  		goto gem_destroy;
 -	}
- 
+-
 -	v3d_idle_sms(v3d);
++
 +	ret = pm_runtime_resume_and_get(dev);
 +	if (ret)
 +		goto gem_destroy;
@@ -206,7 +207,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  
  	dma_set_max_seg_size(&pdev->dev, UINT_MAX);
  
-@@ -445,26 +430,27 @@ static int v3d_platform_drm_probe(struct
+@@ -445,26 +430,27 @@
  	v3d->rev = V3D_GET_FIELD(ident3, V3D_HUB_IDENT3_IPREV);
  
  	v3d_init_hw_state(v3d);
@@ -224,10 +225,10 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  	ret = v3d_sysfs_init(dev);
  	if (ret)
  		goto drm_unregister;
- 
++
 +	pm_runtime_mark_last_busy(dev);
 +	pm_runtime_put_autosuspend(dev);
-+
+ 
  	return 0;
  
  drm_unregister:
@@ -242,14 +243,15 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  gem_destroy:
  	v3d_gem_destroy(drm);
  dma_free:
-@@ -482,21 +468,27 @@ static void v3d_platform_drm_remove(stru
+@@ -482,14 +468,19 @@
  
  	drm_dev_unregister(drm);
  
 -	v3d_power_off_sms(v3d);
-+	pm_runtime_suspend(dev);
- 
+-
 -	clk_disable_unprepare(v3d->clk);
++	pm_runtime_suspend(dev);
++
 +	/* If PM is disabled, we need to call v3d_power_suspend() manually. */
 +	if (!IS_ENABLED(CONFIG_PM))
 +		v3d_power_suspend(dev);
@@ -258,13 +260,13 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  
  	dma_free_wc(dev, 4096, v3d->mmu_scratch, v3d->mmu_scratch_paddr);
  }
- 
++
 +static DEFINE_RUNTIME_DEV_PM_OPS(v3d_pm_ops, v3d_power_suspend,
 +				 v3d_power_resume, NULL);
-+
+ 
  static struct platform_driver v3d_platform_driver = {
  	.probe		= v3d_platform_drm_probe,
- 	.remove		= v3d_platform_drm_remove,
+@@ -497,6 +488,7 @@
  	.driver		= {
  		.name	= "v3d",
  		.of_match_table = v3d_of_match,
@@ -282,7 +284,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  #include <linux/spinlock_types.h>
  #include <linux/workqueue.h>
  
-@@ -336,6 +337,8 @@ struct v3d_job {
+@@ -336,6 +337,8 @@
  
  	/* Callback for the freeing of the job on refcount going to 0. */
  	void (*free)(struct kref *ref);
@@ -291,7 +293,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  };
  
  struct v3d_bin_job {
-@@ -614,6 +617,20 @@ int v3d_mmu_set_page_table(struct v3d_de
+@@ -614,6 +617,20 @@
  void v3d_mmu_insert_ptes(struct v3d_bo *bo);
  void v3d_mmu_remove_ptes(struct v3d_bo *bo);
  
@@ -310,11 +312,11 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
 +}
 +
  /* v3d_sched.c */
- void v3d_timestamp_query_info_free(struct v3d_timestamp_query_info *query_info,
- 				   unsigned int count);
+ void v3d_timestamp_query_info_free(struct v3d_timestamp_query_info *query_info);
+ void v3d_performance_query_info_free(struct v3d_performance_query_info *query_info);
 --- a/drivers/gpu/drm/v3d/v3d_mmu.c
 +++ b/drivers/gpu/drm/v3d/v3d_mmu.c
-@@ -37,7 +37,11 @@ static bool v3d_mmu_is_aligned(u32 page,
+@@ -37,7 +37,11 @@
  
  int v3d_mmu_flush_all(struct v3d_dev *v3d)
  {
@@ -327,7 +329,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  
  	V3D_WRITE(V3D_MMUC_CONTROL, V3D_MMUC_CONTROL_FLUSH |
  		  V3D_MMUC_CONTROL_ENABLE);
-@@ -46,7 +50,7 @@ int v3d_mmu_flush_all(struct v3d_dev *v3
+@@ -46,7 +50,7 @@
  			 V3D_MMUC_CONTROL_FLUSHING), 100);
  	if (ret) {
  		dev_err(v3d->drm.dev, "MMUC flush wait idle failed\n");
@@ -336,7 +338,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  	}
  
  	V3D_WRITE(V3D_MMU_CTL, V3D_READ(V3D_MMU_CTL) |
-@@ -57,6 +61,8 @@ int v3d_mmu_flush_all(struct v3d_dev *v3
+@@ -57,6 +61,8 @@
  	if (ret)
  		dev_err(v3d->drm.dev, "MMU TLB clear wait idle failed\n");
  
@@ -347,7 +349,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  
 --- a/drivers/gpu/drm/v3d/v3d_perfmon.c
 +++ b/drivers/gpu/drm/v3d/v3d_perfmon.c
-@@ -235,6 +235,9 @@ void v3d_perfmon_start(struct v3d_dev *v
+@@ -235,6 +235,9 @@
  	if (WARN_ON_ONCE(!perfmon || v3d->active_perfmon))
  		return;
  
@@ -357,7 +359,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  	ncounters = perfmon->ncounters;
  	mask = GENMASK(ncounters - 1, 0);
  
-@@ -260,6 +263,8 @@ void v3d_perfmon_start(struct v3d_dev *v
+@@ -260,6 +263,8 @@
  	V3D_CORE_WRITE(0, V3D_PCTR_0_OVERFLOW, mask);
  
  	v3d->active_perfmon = perfmon;
@@ -366,7 +368,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  }
  
  void v3d_perfmon_stop(struct v3d_dev *v3d, struct v3d_perfmon *perfmon,
-@@ -271,10 +276,11 @@ void v3d_perfmon_stop(struct v3d_dev *v3
+@@ -271,10 +276,11 @@
  		return;
  
  	mutex_lock(&perfmon->lock);
@@ -382,7 +384,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  
  	if (capture)
  		for (i = 0; i < perfmon->ncounters; i++)
-@@ -282,7 +288,11 @@ void v3d_perfmon_stop(struct v3d_dev *v3
+@@ -282,7 +288,11 @@
  
  	V3D_CORE_WRITE(0, V3D_V4_PCTR_0_EN, 0);
  
@@ -482,7 +484,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
 +}
 --- a/drivers/gpu/drm/v3d/v3d_submit.c
 +++ b/drivers/gpu/drm/v3d/v3d_submit.c
-@@ -102,6 +102,9 @@ v3d_job_free(struct kref *ref)
+@@ -102,6 +102,9 @@
  	if (job->perfmon)
  		v3d_perfmon_put(job->perfmon);
  
@@ -492,7 +494,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  	kfree(job);
  }
  
-@@ -201,13 +204,13 @@ v3d_job_init(struct v3d_dev *v3d, struct
+@@ -199,13 +202,13 @@
  				if (copy_from_user(&in, handle++, sizeof(in))) {
  					ret = -EFAULT;
  					DRM_DEBUG("Failed to copy wait dep handle.\n");
@@ -508,7 +510,7 @@ Signed-off-by: Maíra Canal <mcanal@igalia.com>
  			}
  		}
  	} else {
-@@ -215,14 +218,22 @@ v3d_job_init(struct v3d_dev *v3d, struct
+@@ -213,14 +216,22 @@
  
  		// TODO: Investigate why this was filtered out for the IOCTL.
  		if (ret && ret != -ENOENT)
