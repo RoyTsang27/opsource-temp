@@ -9,6 +9,22 @@ history is separate from the OpenWrt-based
 The branch was first published in [`RoyTsang27/op-source`](https://github.com/RoyTsang27/op-source/tree/imm).
 Updates are published on the [`imm` branch of RoyTsang27/opsource-temp](https://github.com/RoyTsang27/opsource-temp/tree/imm).
 
+## Linux 6.18.70 update, 2026-12-21
+
+The shared kernel and device-build manifest pin Linux 6.18.70 and the
+published SHA256 of `linux-6.18.70.tar.xz`. Linux 6.18.69 contains the
+fixes carried by five xHCI, Armada 3700 PHY, RTL9300 I²C, and JMicron AHCI
+patches, which this update removes. The update also refreshes the execmem,
+Raspberry Pi MMC and V3D, MediaTek SPI NAND, and RTL9300 I²C patches.
+The Rockchip power-domain patch follows the stable probe API and keeps
+registered domains available when the last domain defers.
+[Main kernel update](https://github.com/RoyTsang27/opsource-temp/commit/9d63d105e5e97274993dfd9b7a6d90dc7788fada).
+[Linux 6.18.69 changelog](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.69).
+[Linux 6.18.70 changelog](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.70).
+
+The Skyworth SK-D840N and STAR SG350H profiles use their external vendor
+Linux 6.18.60 tree. [6.18.70 validation](validation/imm-kernel-6.18.70.json).
+
 ## Linux 6.18.68 update, 2026-12-15
 
 The shared kernel and device-build manifest pin Linux 6.18.68 and the
@@ -203,7 +219,7 @@ make -j2 V=s
 
 ## Validation
 
-See [the current validation record](validation/imm-kernel-6.18.68.json)
+See [the current validation record](validation/imm-kernel-6.18.70.json)
 for the kernel-source checksums, per-platform patch results and wireless
 checks. The [initial 6.18.64 record](validation/imm-kernel-6.18.64.json)
 records the branch's creation. Patches are applied in build-system order

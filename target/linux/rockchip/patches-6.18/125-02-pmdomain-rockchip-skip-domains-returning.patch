@@ -25,23 +25,51 @@ Skip domains that return -EPROBE_DEFER and continue registering the
 rest. Skipped domains have NULL entries in the provider, causing
 their consumers to receive -ENOENT and defer until available.
 
+Track successful registration so a deferred final node does not tear
+down the previously registered domains. Return the probe error when
+no domain can be registered.
+
 Fixes: 7c696693a4f5 ("soc: rockchip: power-domain: Add power domain driver")
 Signed-off-by: Daniel Bozeman <daniel@orb.net>
 ---
- drivers/pmdomain/rockchip/pm-domains.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/pmdomain/rockchip/pm-domains.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
 --- a/drivers/pmdomain/rockchip/pm-domains.c
 +++ b/drivers/pmdomain/rockchip/pm-domains.c
-@@ -1073,6 +1073,11 @@ static int rockchip_pm_domain_probe(stru
+@@ -1090,6 +1090,7 @@
+ 	struct device *parent;
+ 	struct rockchip_pmu *pmu;
+ 	const struct rockchip_pmu_info *pmu_info;
++	bool have_domains = false;
+ 	int error;
+ 
+ 	if (!np) {
+@@ -1146,6 +1147,11 @@
+ 
  	for_each_available_child_of_node_scoped(np, node) {
- 		error = rockchip_pm_add_one_domain(pmu, node);
+ 		error = rockchip_pm_add_one_domain(pmu, node, NULL);
++		if (error == -EPROBE_DEFER) {
++			dev_dbg(dev, "skipped node %pOFn, dependencies not yet available\n",
++				node);
++			continue;
++		}
  		if (error) {
-+			if (error == -EPROBE_DEFER) {
-+				dev_dbg(dev, "skipped node %pOFn, dependencies not yet available\n",
-+					node);
-+				continue;
-+			}
  			dev_err(dev, "failed to handle node %pOFn: %d\n",
  				node, error);
- 			goto err_out;
+@@ -1161,10 +1167,11 @@
+ 
+ 		/* A domain left on is not fatal; carry on with the others. */
+ 		rockchip_pm_power_off_subtree(pmu, node);
+-	}
+-
+-	if (error) {
+-		dev_dbg(dev, "no power domains defined\n");
++		have_domains = true;
++	}
++
++	if (!have_domains) {
++		dev_dbg(dev, "no power domains registered\n");
+ 		goto err_out;
+ 	}
+ 
