@@ -1,0 +1,74 @@
+{
+  "kernel": "7.3.10",
+  "kernel_archive_sha256": "42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1",
+  "checksum_source": "https://cdn.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc",
+  "source_verification": {
+    "method": "Apply patches to source files extracted from the SHA-256 verified Linux 7.3.10 archive",
+    "archive_url": "https://kernel.org/pub/linux/kernel/v7.x/linux-7.3.10.tar.xz",
+    "archive_files_compared_with_incremental_update": 507,
+    "incremental_checksum_source": "https://cdn.kernel.org/pub/linux/kernel/v7.x/incr/sha256sums.asc",
+    "increments": [
+      {
+        "incremental_update": "https://cdn.kernel.org/pub/linux/kernel/v7.x/incr/patch-7.3.9-10.xz",
+        "incremental_sha256": "1a55c4819aab58b0dc07c1db5f2962f8a0c8ce009dae945064b1bd6252040a50",
+        "updated_patch_inputs": 24,
+        "git_blob_hashes_verified": 24
+      }
+    ]
+  },
+  "patch_stacks": [
+    {
+      "target": "airoha",
+      "status": "passed",
+      "generic_patches": 269,
+      "target_patches": 60
+    },
+    {
+      "target": "mediatek",
+      "status": "passed",
+      "generic_patches": 269,
+      "target_patches": 118
+    },
+    {
+      "target": "ramips",
+      "status": "passed",
+      "generic_patches": 269,
+      "target_patches": 41
+    }
+  ],
+  "patch_application_fuzz": 0,
+  "target_versions": [
+    {
+      "target": "mediatek/filogic",
+      "kernel": "7.3.10"
+    },
+    {
+      "target": "ramips/mt76x8",
+      "kernel": "7.3.10"
+    },
+    {
+      "target": "airoha/an7581",
+      "kernel": "7.3.10"
+    },
+    {
+      "target": "airoha/an7583",
+      "kernel": "7.3.10"
+    },
+    {
+      "target": "airoha/en7523",
+      "kernel": "7.3.10"
+    }
+  ],
+  "focused_tests": {
+    "device_build": 10,
+    "kernel_build_compat": 7,
+    "wed_boot": 7,
+    "an8855_link": 2,
+    "kernel_defaults": 6,
+    "total_passed": 32
+  },
+  "prepared_airoha_kernel_invariants": "passed",
+  "limits": [
+    "Firmware compilation and physical boot remain unverified."
+  ]
+}

@@ -15,16 +15,14 @@ source/Kbuild paths exist. They do not establish that every optional package
 compiles or works. Full default device builds also exercise external wireless
 packages, userspace dependencies, package installation and image generation.
 
-The current kernel pin is 7.3.9. Its official archive checksum is
-`0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae`.
-The Macronix fallback patch was removed in the previous update because 7.3.5
-contains the same fix.
-The generic, MediaTek, MT76x8 and Airoha patches apply to 7.3.9 without
-fuzz. The updated bridge patch keeps local delivery on disabled ports
-and follows the stable kernel’s rules for queued frames. The kernel now
-carries the upstream BCM57766 DMA fallback. Verification uses the 7.3.7
-inputs and both checksum-verified stable increments. See
-[the 7.3.9 validation record](validation/kernel-7.3.9.json) for scope and limits.
+The current kernel pin is 7.3.10. Its [official archive checksum](https://cdn.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc) is
+`42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1`.
+The generic, MediaTek, MT76x8 and Airoha patches apply without fuzz.
+The refreshed `execmem` patch preserves the architecture hooks and the
+upstream changes to executable memory allocation. The MediaTek SPI-NAND
+patch retains the one-byte bad-block check and the upstream read and
+write request types. See [the 7.3.10 validation record](validation/kernel-7.3.10.json)
+for scope and limits.
 
 ## Corrections
 
@@ -193,7 +191,7 @@ trees also compile with the prepared 7.3 bindings and the new flags.
 
 ## Airoha Linux 7.3 port
 
-The Airoha target now selects Linux 7.3.9 for AN7581, AN7583 and EN7523.
+The Airoha target selects Linux 7.3.10 for AN7581, AN7583 and EN7523.
 The target series contains 60 rebased patches. Backports already included in
 7.3 are omitted; the native QDMA migration, BQL flushing and typed DMA mapping
 implementations are retained. The AN7583 FE port ordering correction is carried
