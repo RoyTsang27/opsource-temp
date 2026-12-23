@@ -5,14 +5,14 @@ Subject: [PATCH 34/34] kernel: add compile fix for linux 4.9 on x86
 
 Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
- Makefile | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 --- a/Makefile
 +++ b/Makefile
-@@ -634,7 +634,7 @@ export RUSTC_BOOTSTRAP := 1
- # Allows finding `.clippy.toml` in out-of-srctree builds.
- export CLIPPY_CONF_DIR := $(srctree)
+@@ -638,7 +638,7 @@
+ # Don't leave .pyc files in the source tree.
+ export PYTHONDONTWRITEBYTECODE := 1
  
 -export ARCH SRCARCH CONFIG_SHELL BASH HOSTCC KBUILD_HOSTCFLAGS CROSS_COMPILE LD CC HOSTPKG_CONFIG
 +export ARCH SRCARCH SUBARCH CONFIG_SHELL BASH HOSTCC KBUILD_HOSTCFLAGS CROSS_COMPILE LD CC HOSTPKG_CONFIG

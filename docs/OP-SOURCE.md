@@ -11,8 +11,8 @@
 | Customization reference | `tdsafgen1888asd/Device-Build`, branch `main` |
 | Reference commit | `db96277fbc98282751cb1d70b83bc1cd8156eb4d` |
 | Import date | 2026-10-13, Asia/Shanghai |
-| Kernel | Linux 6.18.70 |
-| Kernel archive SHA256 | `92226180b2aebb92a50e71842f84d94d032ac5bbca38adbb9fd975ddeba4c31c` |
+| Kernel | Linux 6.18.71 |
+| Kernel archive SHA256 | `d11c81147c62c5e79497a5b21c53e157cc76ffca768b677f52d8433664896536` |
 
 The source is an independent snapshot of the official OpenWrt tree with the
 listed customizations. Upstream history is available at the recorded base
@@ -27,7 +27,7 @@ The [2026-11-06 upstream security audit](UPSTREAM-SECURITY-2026-11-06.md)
 records the earlier kernel updates and selected package fixes. The
 [Linux 6.18.63 migration kit](../updates/kernel-6.18.63/) covers the earlier
 6.18.63 kernel and mt76 update from an op-source 6.18.60 build directory.
-The [6.18.70 update](#linux-61870-2026-12-20) records changes to the shared kernel patch stack.
+The [6.18.71 update](#linux-61871-2026-12-23) records changes to the shared kernel patch stack.
 
 ## Device-Build customizations
 
@@ -614,3 +614,19 @@ and [6.18.70 changelog](https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6
 Local checks verified the kernel.org archive checksum and applied all 46
 shared kernel patch stacks without fuzz or rejects. The regression suite passed
 101 tests and skipped 2. Full firmware builds and hardware tests are pending.
+
+## Linux 6.18.71, 2026-12-23
+
+The shared kernel and device manifest use Linux 6.18.71. The updated
+`SUBARCH` patch preserves the kernel's new `PYTHONDONTWRITEBYTECODE` export.
+[Kernel.org checksums](https://cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc).
+
+The Filogic and Airoha patch stacks applied without fuzz. Checks covered
+five Filogic and 26 Airoha device trees, wireless compatibility and signed
+tcboot image packaging with fixture payloads. The ZTE SK-D840N and SG350H
+profiles still use the external ZX279133 kernel at 6.18.60. Both device
+trees compiled with the vendor bindings.
+
+Raspberry Pi builds remain outside this update. The `bcm27xx` GPIO alias
+and BCM2835 MMC patches need changes for 6.18.71. Full firmware builds and
+hardware boot remain unverified.
