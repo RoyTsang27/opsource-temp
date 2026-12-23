@@ -15,14 +15,13 @@ source/Kbuild paths exist. They do not establish that every optional package
 compiles or works. Full default device builds also exercise external wireless
 packages, userspace dependencies, package installation and image generation.
 
-The current kernel pin is 7.3.10. Its [official archive checksum](https://cdn.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc) is
-`42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1`.
-The generic, MediaTek, MT76x8 and Airoha patches apply without fuzz.
-The refreshed `execmem` patch preserves the architecture hooks and the
-upstream changes to executable memory allocation. The MediaTek SPI-NAND
-patch retains the one-byte bad-block check and the upstream read and
-write request types. See [the 7.3.10 validation record](validation/kernel-7.3.10.json)
-for scope and limits.
+The current kernel pin is 7.3.11. Its [official archive checksum](https://cdn.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc) is
+`8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e`.
+The refreshed `SUBARCH` patch preserves the upstream Makefile's new
+`PYTHONDONTWRITEBYTECODE` export. Filogic and Airoha use the generic patches.
+The ZTE targets use their own common series. See the
+[7.3.11 validation record](validation/kernel-7.3.11.json) for the checks
+and their limits.
 
 ## Corrections
 
@@ -191,7 +190,7 @@ trees also compile with the prepared 7.3 bindings and the new flags.
 
 ## Airoha Linux 7.3 port
 
-The Airoha target selects Linux 7.3.10 for AN7581, AN7583 and EN7523.
+The Airoha target selects Linux 7.3.11 for AN7581, AN7583 and EN7523.
 The target series contains 60 rebased patches. Backports already included in
 7.3 are omitted; the native QDMA migration, BQL flushing and typed DMA mapping
 implementations are retained. The AN7583 FE port ordering correction is carried

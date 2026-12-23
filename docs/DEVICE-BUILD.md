@@ -10,8 +10,8 @@ Interactive configuration prepares the complete standard feed catalog. See
 [the menuconfig guide](MENUCONFIG.md) for Utilities, LuCI, networking and other
 package choices, and for preserving custom feeds in existing checkouts.
 
-The experimental `test-flight` branch pins `mediatek/filogic`,
-`ramips/mt76x8` and Airoha AN7581/AN7583/EN7523 to Linux 7.3.10.
+The experimental `test-flight` branch pins Linux 7.3.11 for Filogic, MT76x8,
+Airoha AN7581/AN7583/EN7523 and the three ZTE-family targets below.
 The generic 7.3 configuration and patch stack
 come from [the OpenWrt development
 branch](https://github.com/graysky2/openwrt/tree/30c0d891b6103695e614de575814a67016973cf7).
@@ -45,9 +45,11 @@ MediaTek WED flow callbacks follow the [matching OpenWrt revision](https://githu
 The Linux 7.3 compatibility changes and the AX3000T WED startup default remain
 in place.
 
-The [7.3.10 checks](validation/kernel-7.3.10.json) verified the kernel.org
-archive, applied all three target patch stacks and confirmed the kernel
-version and checksum for all five subtargets.
+The [7.3.11 checks](validation/kernel-7.3.11.json) verified the kernel.org
+archive and the version and checksum selected by Filogic, Airoha and the
+ZTE targets. All five patch stacks applied without fuzz. The checks compiled
+five Filogic, 25 Airoha and 37 ZTE device trees and exercised the ZTE PON
+reset path.
 Earlier checks compiled all six device trees, and the three
 default device firmwares completed compilation and image checks on 7.3.4.
 Each workflow run records its source revision and kernel version. Device
@@ -181,11 +183,11 @@ the unpatched source and passes with the correction. MediaTek device CI runs
 these checks after kernel preparation. To run them separately:
 
 ```sh
-WED_TEST_KERNEL=build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-7.3.10 \
+WED_TEST_KERNEL=build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-7.3.11 \
   python3 -m unittest discover -s tests -p test_wed_boot.py -v
 ```
 
-The WED patches apply to Linux 7.3.10 without fuzz. These checks do not perform
+The WED patches apply to Linux 7.3.11 without fuzz. These checks do not perform
 a firmware build or a physical boot test. Rebuild the AX3000T firmware from
 the corrected source; already generated images do not contain this fix.
 

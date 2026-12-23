@@ -29,9 +29,10 @@ The input archive SHA-256 values are:
 | linux-7.3.6.tar.xz | `8183d475a76a0faffa92d6cd500af421f589dfd0300a0f1060bb875e11d45723` |
 | linux-7.3.7.tar.xz | `c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d` |
 | linux-7.3.9.tar.xz | `0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae` |
-| linux-7.3.10.tar.xz (current kernel) | `42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1` |
+| linux-7.3.10.tar.xz | `42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1` |
+| linux-7.3.11.tar.xz (current kernel) | `8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e` |
 
-Linux 7.3.10 retains these configuration choices. Airoha ARM64 selects the OpenWrt
+Linux 7.3.11 retains these configuration choices. Airoha ARM64 selects the OpenWrt
 `MTD_OWRT_VIRT_CONCAT` driver for its existing `mtd-concat` device trees,
 while the separate native `MTD_VIRT_CONCAT` driver stays disabled.
 

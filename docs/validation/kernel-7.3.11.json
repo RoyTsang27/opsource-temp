@@ -1,0 +1,150 @@
+{
+  "kernel": "7.3.11",
+  "kernel_archive_sha256": "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e",
+  "archive_url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.11.tar.xz",
+  "checksum_source": "https://cdn.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc",
+  "archive_sha256_verified": true,
+  "patch_stacks": [
+    {
+      "target": "mediatek",
+      "common": "generic",
+      "common_patches": 269,
+      "target_patches": 118,
+      "status": "passed"
+    },
+    {
+      "target": "airoha",
+      "common": "generic",
+      "common_patches": 269,
+      "target_patches": 60,
+      "status": "passed"
+    },
+    {
+      "target": "zte",
+      "common": "zte/common",
+      "common_patches": 2,
+      "target_patches": 95,
+      "status": "passed"
+    },
+    {
+      "target": "zx279128",
+      "common": "zte/common",
+      "common_patches": 2,
+      "target_patches": 17,
+      "status": "passed"
+    },
+    {
+      "target": "zx279131",
+      "common": "zte/common",
+      "common_patches": 2,
+      "target_patches": 18,
+      "status": "passed"
+    }
+  ],
+  "patch_application_fuzz": 0,
+  "target_versions": [
+    {
+      "target": "mediatek/filogic",
+      "kernel": "7.3.11"
+    },
+    {
+      "target": "airoha/an7581",
+      "kernel": "7.3.11"
+    },
+    {
+      "target": "airoha/an7583",
+      "kernel": "7.3.11"
+    },
+    {
+      "target": "airoha/en7523",
+      "kernel": "7.3.11"
+    },
+    {
+      "target": "zte/zx279133",
+      "kernel": "7.3.11"
+    },
+    {
+      "target": "zx279128/generic",
+      "kernel": "7.3.11"
+    },
+    {
+      "target": "zx279131/generic",
+      "kernel": "7.3.11"
+    }
+  ],
+  "device_trees_compiled": {
+    "filogic": 5,
+    "airoha": 25,
+    "zte": 32,
+    "zx279128": 1,
+    "zx279131": 4
+  },
+  "prepared_airoha_kernel_invariants": "passed",
+  "zte_pon_reset": "passed",
+  "wireless": {
+    "mac80211_patches": 391,
+    "patch_application_fuzz": 0,
+    "compiled_probes": [
+      "WEXT declaration and disabled stub on AArch64 and MIPS",
+      "sysfs namespace callback on AArch64 and MIPS"
+    ],
+    "mt76_patches": 15,
+    "mt76_interface_checks": "passed"
+  },
+  "module_reference_audit": {
+    "targets": {
+      "airoha/an7581": {
+        "checked": 997,
+        "findings": 0
+      },
+      "airoha/an7583": {
+        "checked": 997,
+        "findings": 0
+      },
+      "airoha/en7523": {
+        "checked": 997,
+        "findings": 0
+      },
+      "mediatek/filogic": {
+        "checked": 1000,
+        "findings": 0
+      },
+      "zte/zx279133": {
+        "checked": 1005,
+        "findings": 15
+      },
+      "zx279128/generic": {
+        "checked": 996,
+        "findings": 15
+      },
+      "zx279131/generic": {
+        "checked": 997,
+        "findings": 15
+      }
+    },
+    "zte_findings_unchanged_from": "7.3.10",
+    "affected_optional_packages": [
+      "dsa-mxl862xx",
+      "ipt-offload",
+      "ledtrig-network",
+      "swconfig",
+      "switch-ar8xxx",
+      "switch-ip17xx",
+      "switch-rtl8306",
+      "switch-rtl8366-smi",
+      "switch-rtl8366rb",
+      "switch-rtl8366s",
+      "switch-rtl8367",
+      "switch-rtl8367b",
+      "usb-serial-ch348"
+    ]
+  },
+  "tests": {
+    "passed": 151,
+    "skipped": 7
+  },
+  "limits": [
+    "The ZTE reference audit found the same 15 missing Kconfig or module references per target on both versions. None of the 13 packages is explicitly selected by the ZTE device presets.",
+    "Full firmware builds and hardware boot remain unverified."
+  ]
+}
