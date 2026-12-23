@@ -1,0 +1,32 @@
+Subject: [PATCH] net: match disabled WED stubs to the mt76 flow API
+
+The ZTE targets have no MediaTek Ethernet hardware. Use the same
+non-WED branch as the 797 series on Filogic so mt7915 and mt7996 can
+build without the MediaTek PPE driver or its flow callbacks.
+
+--- a/include/linux/soc/mediatek/mtk_wed.h
++++ b/include/linux/soc/mediatek/mtk_wed.h
+@@ -319,7 +319,8 @@
+ #define mtk_wed_device_irq_get(_dev, _mask) 0
+ #define mtk_wed_device_irq_set_mask(_dev, _mask) do {} while (0)
+ #define mtk_wed_device_rx_ring_setup(_dev, _ring, _regs, _reset) -ENODEV
+-#define mtk_wed_device_ppe_check(_dev, _skb, _reason, _hash)  do {} while (0)
++#define mtk_wed_device_ppe_check(_dev, _skb, _reason, _hash, _wcid) \
++	do {} while (0)
+ #define mtk_wed_device_update_msg(_dev, _id, _msg, _len) -ENODEV
+ #define mtk_wed_device_stop(_dev) do {} while (0)
+ #define mtk_wed_device_dma_reset(_dev) do {} while (0)
+@@ -328,6 +329,10 @@
+ #define mtk_wed_device_rro_rx_ring_setup(_dev, _ring, _regs) -ENODEV
+ #define mtk_wed_device_msdu_pg_rx_ring_setup(_dev, _ring, _regs) -ENODEV
+ #define mtk_wed_device_ind_rx_ring_setup(_dev, _regs) -ENODEV
+-#endif
+-
+-#endif
++#define mtk_wed_device_flow_flush(_dev, _wcid, _match, _arg) \
++	do { (void)(_match); (void)(_arg); } while (0)
++#define mtk_wed_device_flow_stats(_dev, _wcid, _match, _arg, _lastused) \
++	({ (void)(_match); (void)(_arg); (void)(_lastused); -ENODEV; })
++#endif
++
++#endif

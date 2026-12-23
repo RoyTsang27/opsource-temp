@@ -8,6 +8,7 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
+ZWRT_ARCH = {'zte': 'arm64', 'zx279131': 'arm64', 'zx279128': 'arm'}
 
 
 def manifest():
@@ -39,12 +40,18 @@ def check_config(name, path):
         'CONFIG_DOWNLOAD_CHECK_CERTIFICATE=y',
         'CONFIG_USE_APK=y',
     ]
-    required += (['CONFIG_PACKAGE_kmod-mt7915e=y', 'CONFIG_PACKAGE_kmod-mt7981-firmware=y',
-                  'CONFIG_PACKAGE_mt7981-wo-firmware=y', 'CONFIG_PACKAGE_luci-ssl-openssl=y']
-                 if entry['target'] == 'mediatek' else
-                 ['CONFIG_PACKAGE_kmod-mt7603=y', 'CONFIG_PACKAGE_kmod-mt7615e=y',
-                  'CONFIG_PACKAGE_kmod-mt7663-firmware-ap=y', 'CONFIG_PACKAGE_kmod-usb2=y',
-                  'CONFIG_PACKAGE_luci-ssl=y'])
+    if entry['target'] in ZWRT_ARCH:
+        required.append('CONFIG_TARGET_ROOTFS_INITRAMFS=y')
+        packages = entry['required_packages'].copy()
+        if entry['target'] == 'zte':
+            packages += ['kmod-zte-npu', 'kmod-zte-fnoffload', 'zte-core']
+    elif entry['target'] == 'mediatek':
+        packages = ['kmod-mt7915e', 'kmod-mt7981-firmware', 'mt7981-wo-firmware', 'luci-ssl-openssl']
+    elif entry['target'] == 'ramips':
+        packages = ['kmod-mt7603', 'kmod-mt7615e', 'kmod-mt7663-firmware-ap', 'kmod-usb2', 'luci-ssl']
+    else:
+        raise ValueError('Unsupported target: ' + entry['target'])
+    required += ['CONFIG_PACKAGE_' + package + '=y' for package in packages]
     missing = [setting for setting in required if setting not in settings]
     if missing:
         raise ValueError('Resolved configuration is missing: ' + ', '.join(missing))
@@ -52,6 +59,28 @@ def check_config(name, path):
            ['CONFIG_ALL=y', 'CONFIG_ALL_KMODS=y', 'CONFIG_ALL_NONSHARED=y',
             'CONFIG_TARGET_ALL_PROFILES=y', 'CONFIG_TARGET_MULTI_PROFILE=y']):
         raise ValueError('Broad package/profile selection would defeat isolated device builds')
+
+
+def device_tree(entry):
+    target = ROOT / 'target/linux' / entry['target']
+    if entry['target'] in ZWRT_ARCH:
+        arch = ZWRT_ARCH[entry['target']]
+        directory = target / 'files/arch' / arch / 'boot/dts/zte'
+    else:
+        directory = target / 'dts'
+    return directory / (entry['dts'] + '.dts')
+
+
+def zwrt_recipes(board):
+    directory = ROOT / 'target/linux' / board / 'image'
+    recipes = {}
+    for path in directory.rglob('*.mk'):
+        text = path.read_text()
+        for profile in re.findall(r'^TARGET_DEVICES \+= (\S+)$', text, re.M):
+            if profile in recipes:
+                raise ValueError('Duplicate ZWRT profile: ' + profile)
+            recipes[profile] = text
+    return recipes
 
 
 def check_source():
@@ -72,6 +101,11 @@ def check_source():
         raise ValueError('Linux ' + version + ' source version or checksum differs from the manifest')
     if not (generic / ('config-' + series)).is_file():
         raise ValueError('Missing generic config-' + series)
+    recipes = {board: zwrt_recipes(board) for board in ZWRT_ARCH}
+    for board, files in recipes.items():
+        profiles = {e['profile'] for e in data['devices'].values() if e['target'] == board}
+        if not profiles or profiles != set(files):
+            raise ValueError(board + ': ZWRT profile mismatch: ' + str(sorted(profiles ^ set(files))))
     for name, entry in data['devices'].items():
         target = ROOT / 'target/linux' / entry['target']
         subtarget = target / entry['subtarget']
@@ -79,21 +113,35 @@ def check_source():
         selected = re.findall(r'^KERNEL_PATCHVER[ \t]*:?=[ \t]*(\d+\.\d+)[ \t]*$', declarations, re.M)
         if not selected or selected[-1] != series:
             raise ValueError(name + ': target does not select kernel ' + series)
-        image = (target / 'image' / (entry['subtarget'] + '.mk')).read_text()
+        zwrt = entry['target'] in ZWRT_ARCH
+        if zwrt:
+            image = recipes[entry['target']][entry['profile']]
+        else:
+            image = (target / 'image' / (entry['subtarget'] + '.mk')).read_text()
         match = re.search(r'^define Device/' + re.escape(entry['profile']) + r'\n(.*?)^endef$', image, re.M | re.S)
         if not match or not re.search(r'^TARGET_DEVICES \+= ' + re.escape(entry['profile']) + '$', image, re.M):
             raise ValueError(name + ': device image recipe is missing')
-        dts = (target / 'dts' / (entry['dts'] + '.dts')).read_text()
+        if zwrt:
+            if not re.search(r'^\s*DEVICE_DTS := ' + re.escape(entry['dts']) + '$', match[1], re.M):
+                raise ValueError(name + ': wrong device tree in image recipe')
+            # SR7420 needs vendor inputs for a persistent image. Other bring-up
+            # profiles explicitly clear IMAGES until their flash layout is verified.
+            ram_only = bool(re.search(r'^ +IMAGES :=(?:$| \$\(if )', match[1], re.M))
+            if ram_only != entry.get('initramfs_only', False):
+                raise ValueError(name + ': image types differ from the board recipe')
+        dts = device_tree(entry).read_text()
         if '"' + entry['compatible'] + '"' not in dts:
             raise ValueError(name + ': device-tree compatible is missing')
-        board = (target / entry['subtarget'] / 'base-files/etc/board.d/02_network').read_text()
-        if entry['compatible'] not in board:
+        base = subtarget if (subtarget / 'base-files').is_dir() else target
+        board = (base / 'base-files/etc/board.d/02_network').read_text()
+        # ZWRT discovers ports from the live device tree.
+        if (zwrt and 'board_config_flush' not in board) or (not zwrt and entry['compatible'] not in board):
             raise ValueError(name + ': board network setup is missing')
         profile = (ROOT / 'configs/devices' / (name + '.config')).read_text()
         expected = 'CONFIG_TARGET_{target}_{subtarget}_DEVICE_{profile}=y'.format(**entry)
         if selections(profile) != {expected}:
             raise ValueError(name + ': preset selects the wrong device')
-        if not (subtarget / ('config-' + series)).is_file():
+        if not any((path / ('config-' + series)).is_file() for path in (subtarget, target)):
             raise ValueError(name + ': missing subtarget config-' + series)
         if not (target / ('patches-' + series)).is_dir():
             raise ValueError(name + ': missing patches-' + series)
@@ -112,13 +160,17 @@ def check_images(name, directory):
     if set(profiles) != {entry['profile']}:
         raise ValueError('Firmware output must contain exactly the selected profile')
     images = profiles[entry['profile']].get('images', [])
-    if not any(image.get('type') == 'sysupgrade' for image in images):
+    if entry.get('initramfs_only'):
+        if not images or any(image.get('type') != 'kernel' or image.get('filesystem') != 'initramfs'
+                             for image in images):
+            raise ValueError(name + ': expected initramfs kernel images only')
+    elif not any(image.get('type') == 'sysupgrade' for image in images):
         raise ValueError('No sysupgrade image was produced; check image size in the build log')
     for image in images:
         if Path(image['name']).name != image['name']:
             raise ValueError('Invalid image filename in profiles.json')
         path = output / image['name']
-        if not path.is_file() or path.stat().st_size != image['size']:
+        if not path.is_file() or not image['size'] or path.stat().st_size != image['size']:
             raise ValueError('Missing or incomplete firmware image: ' + image['name'])
         with path.open('rb') as stream:
             actual = hashlib.file_digest(stream, 'sha256').hexdigest()

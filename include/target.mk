@@ -175,6 +175,16 @@ __config_list = $(firstword $(wildcard $(call __config_name_list,$(1))))
 find_kernel_config=$(if $(__config_list),$(__config_list),$(lastword $(__config_name_list)))
 
 GENERIC_LINUX_CONFIG = $(call find_kernel_config,$(GENERIC_PLATFORM_DIR))
+# ZWRT carries its own MTD, PHY and flowtable implementations against
+# vanilla Linux. Mixing in the common OpenWrt patches applies them twice.
+ifneq ($(filter zte zx279128 zx279131,$(BOARD)),)
+  ZWRT_COMMON := $(TOPDIR)/target/linux/zte/common
+  GENERIC_LINUX_CONFIG := $(ZWRT_COMMON)/config-$(KERNEL_PATCHVER)
+  GENERIC_BACKPORT_DIR := $(ZWRT_COMMON)/backport-$(KERNEL_PATCHVER)
+  GENERIC_PATCH_DIR := $(ZWRT_COMMON)/pending-$(KERNEL_PATCHVER)
+  GENERIC_HACK_DIR := $(ZWRT_COMMON)/hack-$(KERNEL_PATCHVER)
+endif
+
 LINUX_TARGET_CONFIG = $(call find_kernel_config,$(PLATFORM_DIR))
 ifneq ($(PLATFORM_DIR),$(PLATFORM_SUBDIR))
   LINUX_SUBTARGET_CONFIG = $(call find_kernel_config,$(PLATFORM_SUBDIR))

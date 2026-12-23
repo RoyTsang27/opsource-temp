@@ -61,6 +61,534 @@
       "profile": "cudy_tr1200-v1",
       "dts": "mt7628an_cudy_tr1200-v1",
       "compatible": "cudy,tr1200-v1"
+    },
+    "zte_zxslc-sr1010": {
+      "name": "ZTE ZXSLC SR1010",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_zxslc-sr1010",
+      "dts": "zx279133-sr1010",
+      "compatible": "zte,zx279133-sr1010",
+      "required_packages": [
+        "kmod-zte-rtl8372n",
+        "zte-sr1010-shared-overlay"
+      ]
+    },
+    "zte_zxslc-sr1010-max": {
+      "name": "ZTE ZXSLC SR1010 Max",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_zxslc-sr1010-max",
+      "dts": "zx279133-sr1010-max",
+      "compatible": "zte,zx279133-sr1010-max",
+      "required_packages": [
+        "kmod-zte-rtl8372n"
+      ]
+    },
+    "star_sg350h": {
+      "name": "STAR SG350H",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "star_sg350h",
+      "dts": "zx279133-star-sg350h",
+      "compatible": "star,sg350h",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon"
+      ]
+    },
+    "zte_f7005mv3": {
+      "name": "ZTE ZXHN F7005MV3",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_f7005mv3",
+      "dts": "zx279133-zte-f7005mv3",
+      "compatible": "zte,f7005mv3",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon"
+      ]
+    },
+    "zte_g7615": {
+      "name": "ZTE ZXHN G7615",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_g7615",
+      "dts": "zx279132-zte-g7615",
+      "compatible": "zte,g7615",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata"
+      ]
+    },
+    "cmcc_fxm6000": {
+      "name": "CMCC FXM6000",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "cmcc_fxm6000",
+      "dts": "zx279133-cmcc-fxm6000",
+      "compatible": "cmcc,fxm6000",
+      "initramfs_only": true,
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-zte-zx279201",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata",
+        "zte-fttrd"
+      ]
+    },
+    "cmdc_dcmg150": {
+      "name": "CMDC DCMG150",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "cmdc_dcmg150",
+      "dts": "zx279133-cmdc-dcmg150",
+      "compatible": "cmdc,dcmg150",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-zte-zx279201",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata",
+        "zte-fttrd"
+      ]
+    },
+    "cmdc_hx5-9salite": {
+      "name": "CMDC HX5-9saLite",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "cmdc_hx5-9salite",
+      "dts": "zx279133-cmdc-hx5-9salite",
+      "compatible": "cmdc,hx5-9salite",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon"
+      ]
+    },
+    "cmdc_hx5-fm1pro": {
+      "name": "CMDC HX5-FM1Pro",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "cmdc_hx5-fm1pro",
+      "dts": "zx279132-cmdc-hx5-fm1pro",
+      "compatible": "cmdc,hx5-fm1pro",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata"
+      ]
+    },
+    "skyworth_sk-d840l": {
+      "name": "Skyworth SK-D840L",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "skyworth_sk-d840l",
+      "dts": "zx279133-skyworth-sk-d840l",
+      "compatible": "skyworth,sk-d840l",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon"
+      ]
+    },
+    "skyworth_sk-d840n": {
+      "name": "Skyworth SK-D840N",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "skyworth_sk-d840n",
+      "dts": "zx279133-skyworth-sk-d840n",
+      "compatible": "skyworth,sk-d840n",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon"
+      ]
+    },
+    "skyworth_sk-d841n": {
+      "name": "Skyworth SK-D841N",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "skyworth_sk-d841n",
+      "dts": "zx279133-skyworth-sk-d841n",
+      "compatible": "skyworth,sk-d841n",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon"
+      ]
+    },
+    "skyworth_sk-d847n": {
+      "name": "Skyworth SK-D847N",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "skyworth_sk-d847n",
+      "dts": "zx279133-skyworth-sk-d847n",
+      "compatible": "skyworth,sk-d847n",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata"
+      ]
+    },
+    "skyworth_sk-d849n-cu": {
+      "name": "Skyworth SK-D849N CU",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "skyworth_sk-d849n-cu",
+      "dts": "zx279133-skyworth-d849n-cu",
+      "compatible": "skyworth,sk-d849n-cu",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon"
+      ]
+    },
+    "star_sg651h": {
+      "name": "STAR SG651H",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "star_sg651h",
+      "dts": "zx279133-star-sg651h",
+      "compatible": "star,sg651h",
+      "initramfs_only": true,
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon"
+      ]
+    },
+    "star_sg659hz": {
+      "name": "STAR SG659HZ",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "star_sg659hz",
+      "dts": "zx279133-star-sg659hz",
+      "compatible": "star,sg659hz",
+      "initramfs_only": true,
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata"
+      ]
+    },
+    "zte_f7005tv3": {
+      "name": "ZTE ZXHN F7005TV3",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_f7005tv3",
+      "dts": "zx279133-zte-f7005tv3",
+      "compatible": "zte,f7005tv3",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon"
+      ]
+    },
+    "zte_f7015mv3": {
+      "name": "ZTE ZXHN F7015MV3",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_f7015mv3",
+      "dts": "zx279133-zte-f7015mv3",
+      "compatible": "zte,f7015mv3",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon"
+      ]
+    },
+    "zte_f7015tv3": {
+      "name": "ZTE ZXHN F7015TV3",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_f7015tv3",
+      "dts": "zx279133-zte-f7015tv3",
+      "compatible": "zte,f7015tv3",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon"
+      ]
+    },
+    "zte_f7015uv3b": {
+      "name": "ZTE ZXHN F7015UV3b",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_f7015uv3b",
+      "dts": "zx279133-zte-f7015uv3b",
+      "compatible": "zte,f7015uv3b",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon"
+      ]
+    },
+    "zte_f7615mv3": {
+      "name": "ZTE ZXHN F7615MV3",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_f7615mv3",
+      "dts": "zx279133-zte-f7615mv3",
+      "compatible": "zte,f7615mv3",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata"
+      ]
+    },
+    "zte_f7615mv30": {
+      "name": "ZTE ZXHN F7615MV30",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_f7615mv30",
+      "dts": "zx279133-zte-f7615mv30",
+      "compatible": "zte,f7615mv30",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata"
+      ]
+    },
+    "zte_f7615uv3b": {
+      "name": "ZTE ZXHN F7615UV3b",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_f7615uv3b",
+      "dts": "zx279133-zte-f7615uv3b",
+      "compatible": "zte,f7615uv3b",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata"
+      ]
+    },
+    "zte_g100s-17n3": {
+      "name": "ZTE ZXEN G100S/G100P-17N3 512M NAND",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_g100s-17n3",
+      "dts": "zx279133-zte-g100s-17n3",
+      "compatible": "zte,g100s-17n3",
+      "initramfs_only": true,
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-zte-zx279201",
+        "kmod-mt7996e",
+        "kmod-mt7990-firmware",
+        "zte-wlan-caldata",
+        "zte-fttrd"
+      ]
+    },
+    "zte_g7606v6": {
+      "name": "ZTE ZXHN G7606V6",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_g7606v6",
+      "dts": "zx279133-zte-g7606v6",
+      "compatible": "zte,g7606v6",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-zte-zx279201",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata",
+        "zte-fttrd"
+      ]
+    },
+    "zte_g7611v2": {
+      "name": "ZTE ZXHN G7611V2",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_g7611v2",
+      "dts": "zx279133-zte-g7611v2",
+      "compatible": "zte,g7611v2",
+      "initramfs_only": true,
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-zte-zx279201",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata",
+        "zte-fttrd"
+      ]
+    },
+    "zte_g7615a": {
+      "name": "ZTE ZXHN G7615A",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_g7615a",
+      "dts": "zx279132-zte-g7615a",
+      "compatible": "zte,g7615a",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata"
+      ]
+    },
+    "zte_g7615av5": {
+      "name": "ZTE ZXHN G7615AV5",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_g7615av5",
+      "dts": "zx279133-zte-g7615av5",
+      "compatible": "zte,g7615av5",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-zte-zx279201",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata",
+        "zte-fttrd"
+      ]
+    },
+    "zte_g7615v2": {
+      "name": "ZTE ZXHN G7615V2",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_g7615v2",
+      "dts": "zx279133-zte-g7615v2",
+      "compatible": "zte,g7615v2",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-zte-zx279201",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata",
+        "zte-fttrd"
+      ]
+    },
+    "zte_g7715v5": {
+      "name": "ZTE ZXHN G7715V5",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_g7715v5",
+      "dts": "zx279133-zte-g7715v5",
+      "compatible": "zte,g7715v5",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-zte-zx279201",
+        "kmod-ath12k",
+        "ath12k-firmware-qcn9274",
+        "zte-fttrd"
+      ]
+    },
+    "zte_hx5_fm1pro": {
+      "name": "ZTE ZXHN HX5-FM1Pro",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_hx5_fm1pro",
+      "dts": "zx279132-zte-hx5-fm1pro",
+      "compatible": "zte,hx5-fm1pro",
+      "required_packages": [
+        "kmod-zte-direct-ge",
+        "kmod-zte-npu-pon",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata"
+      ]
+    },
+    "zte_zxslc-sr7420": {
+      "name": "ZTE ZXSLC SR7420",
+      "target": "zte",
+      "subtarget": "zx279133",
+      "profile": "zte_zxslc-sr7420",
+      "dts": "zx279133-zte-sr7420",
+      "compatible": "zte,zx279133-sr7420",
+      "initramfs_only": true,
+      "required_packages": [
+        "kmod-zte-rtl8372n",
+        "zte-sr1010-shared-overlay",
+        "kmod-ath12k",
+        "ath12k-firmware-qcn9274"
+      ]
+    },
+    "zte_zxhn-z500": {
+      "name": "ZTE ZXHN Z500",
+      "target": "zx279128",
+      "subtarget": "generic",
+      "profile": "zte_zxhn-z500",
+      "dts": "zx279128s-zte-zxhn-z500",
+      "compatible": "zte,zxhn-z500",
+      "required_packages": [
+        "kmod-mt7603",
+        "kmod-mt7615e",
+        "kmod-mt7615-firmware",
+        "kmod-mt7663-firmware-ap"
+      ]
+    },
+    "ruijie_t60g": {
+      "name": "Ruijie T60G",
+      "target": "zx279131",
+      "subtarget": "generic",
+      "profile": "ruijie_t60g",
+      "dts": "zx279131-ruijie-t60g",
+      "compatible": "ruijie,t60g",
+      "required_packages": [
+        "kmod-zx279131-pon",
+        "kmod-zx279131-omci1"
+      ]
+    },
+    "zte_f4610u": {
+      "name": "ZTE ZXHN F4610U",
+      "target": "zx279131",
+      "subtarget": "generic",
+      "profile": "zte_f4610u",
+      "dts": "zx279131-zte-f4610u",
+      "compatible": "zte,f4610u",
+      "initramfs_only": true,
+      "required_packages": [
+        "kmod-zx279131-pon",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata"
+      ]
+    },
+    "zte_f7610m0": {
+      "name": "ZTE ZXHN F7610M0",
+      "target": "zx279131",
+      "subtarget": "generic",
+      "profile": "zte_f7610m0",
+      "dts": "zx279131-zte-f7610m0",
+      "compatible": "zte,f7610m0",
+      "initramfs_only": true,
+      "required_packages": [
+        "kmod-zx279131-pon",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata"
+      ]
+    },
+    "zte_f7610u": {
+      "name": "ZTE ZXHN F7610U",
+      "target": "zx279131",
+      "subtarget": "generic",
+      "profile": "zte_f7610u",
+      "dts": "zx279131-zte-f7610u",
+      "compatible": "zte,f7610u",
+      "initramfs_only": true,
+      "required_packages": [
+        "kmod-zx279131-pon",
+        "kmod-mt7915e",
+        "kmod-mt7916-firmware",
+        "zte-wlan-caldata"
+      ]
     }
   }
 }

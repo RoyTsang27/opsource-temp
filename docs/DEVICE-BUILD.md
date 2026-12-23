@@ -35,10 +35,15 @@ The fork's bridge-family nftables flow offload extension (patches 675-01
 through 675-14) requires a separate port to Linux 7.3's forwarding-path API.
 This branch uses the 7.3 stack's standard flow offload.
 
-The default mt76 package is pinned to upstream revision
-`0936617dc529ff9da0385221d3fa6de732231177` from 2026-10-28.
-Its source archive SHA256 is
-`3a3844097e66021f21f0ec8508cb740ef6536a2243f74c47fd5a898edb26839f`.
+The mt76 package uses [d51a5f8f](https://github.com/openwrt/mt76/commit/d51a5f8f10cf69823c7a7711f8b856d868edade4)
+from 2026-12-09. Its source archive SHA256 is
+`5cced3f78fa963a9c3278a0eba8ddf5ec0332209abd507fdee2fc987c0af936f`.
+The [AX3000T compiler log](https://github.com/RoyTsang27/opsource-temp/actions/runs/48958976021/job/150583539882)
+showed missing `ieee80211_rx_status.no_flow_learn` and
+`NL80211_EXT_FEATURE_CSA_BEACON_UPDATE`. The mac80211 subsystem patches and
+MediaTek WED flow callbacks follow the [matching OpenWrt revision](https://github.com/openwrt/openwrt/commit/8966964a68f59da94792d61421d2b991891e659d).
+The Linux 7.3 compatibility changes and the AX3000T WED startup default remain
+in place.
 
 The [7.3.10 checks](validation/kernel-7.3.10.json) verified the kernel.org
 archive, applied all three target patch stacks and confirmed the kernel
@@ -84,7 +89,67 @@ Ubuntu 24.04 jobs. Optional variants are available through manual dispatch.
 The helper checks source profiles/DTS/network entries and, after Linux
 `make defconfig`, verifies the selected device, wireless packages, LuCI variant,
 and configuration isolation. Firmware upload requires a matching target/profile,
-Linux version, sysupgrade image, file sizes, and SHA256 hashes.
+Linux version, expected image type, file sizes, and SHA256 hashes.
+
+### ZWRT board profiles
+
+The [ZWRT source snapshot](https://github.com/fxfall/ZWRT/tree/d0df57e626f9e1a76a6be7b4ffa0cc5259fbf390)
+supplies 37 additional board profiles, their kernel series, device trees,
+firmware inputs and supporting packages. Choose one by its ID in the
+**Device Build** workflow or run `python3 scripts/device-build.py list` to see
+all 43 choices. The `all` selection still builds the three default devices.
+
+| Target | Architecture | Profiles | Example |
+| --- | --- | ---: | --- |
+| `zte/zx279133` including ZX279132 | ARM64 | 32 | `zte_g7615` |
+| `zx279128/generic` | ARMv7 | 1 | `zte_zxhn-z500` |
+| `zx279131/generic` | ARM64 | 4 | `ruijie_t60g` |
+
+**RAM boot only** applies to `cmcc_fxm6000`, `star_sg651h`, `star_sg659hz`,
+`zte_g100s-17n3`, `zte_g7611v2`, `zte_zxslc-sr7420`, `zte_f4610u`,
+`zte_f7610m0` and `zte_f7610u`. Never flash their initramfs files. Eight
+recipes disable persistent images during bring-up. The SR7420 requires extra
+vendor header and U-Boot inputs that this workflow does not provide. Other
+profiles require a sysupgrade image to pass artifact validation. Check the
+hardware revision, bootloader and partition layout before using any image.
+
+The three ZWRT targets use the Linux 7.3 defaults and common patches in
+`target/linux/zte/common` to avoid duplicate MTD, PHY and flowtable changes.
+The non-WED stubs match this branch's mt76 API. The MT76 package also carries
+the ZX279128S L2 lock and device-tree EEPROM file support for G100S.
+F4610U omits the optional `usbutils` utility because the pinned feed requires
+an unavailable input-support dependency. Its USB drivers are unchanged.
+
+### Preflight before pushing
+
+Use a clean Linux build tree with the prerequisites in
+[Device Build](../.github/workflows/device-build.yml), including Python 3.11
+or newer, GNU patch, a host C compiler, dtc and zstd. The first six commands
+prepare the feed indexes, Kconfig metadata and source archives.
+
+```sh
+cp feeds.conf.release feeds.conf
+./scripts/feeds update -a
+./scripts/feeds install -a
+python3 scripts/device-build.py configure ax3000t
+python3 scripts/check-device-defaults.py
+make download -j4
+python3 scripts/preflight.py
+python3 -m unittest discover -s tests -v
+python3 scripts/check-release.py
+actionlint
+git diff --cached --check
+```
+
+The AX3000T job also runs the preflight after downloading sources. It resolves
+every device in a temporary configuration, checks default package providers,
+verifies the Linux, backports and mt76 archive hashes, applies the wireless
+and six kernel patch stacks with zero fuzz, checks driver interfaces, tests
+ZTE PON reset behavior and compiles the device trees. Feed catalog diagnostics
+appear once per distinct message. Missing required settings or packages fail
+the check. Use `--downloads` and `--build-root` to point at a separate cache
+and prepared metadata for the same revision. The preflight preserves the
+active `.config`. Full firmware builds and hardware tests are separate steps.
 
 Feeds use the reference's `feeds.conf.release` pins. PON driver/userspace
 packages are already vendored under `package/pon`; no extra PON feed is needed.

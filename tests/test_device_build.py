@@ -2,6 +2,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
@@ -23,6 +24,41 @@ class SelectionTests(unittest.TestCase):
         for name in ['ax3000t-ubootmod', 'tr3000-256mb', 'tr3000-ubootmod']:
             with self.subTest(name=name):
                 self.assertEqual([e['device'] for e in builder.matrix(name)['include']], [name])
+
+    def test_every_profile_is_a_workflow_choice(self):
+        workflow = (ROOT / '.github/workflows/device-build.yml').read_text()
+        choices = re.findall(r'^          - ([a-z0-9_-]+)$', workflow.split('options:', 1)[1]
+                             .split('permissions:', 1)[0], re.M)
+        self.assertCountEqual(choices, ['all', *builder.manifest()['devices']])
+
+    def test_zwrt_profile_coverage_and_ram_boot_only_boards(self):
+        devices = builder.manifest()['devices']
+        for target, count in [('zte', 32), ('zx279128', 1), ('zx279131', 4)]:
+            profiles = builder.zwrt_recipes(target)
+            self.assertEqual(len(profiles), count)
+            for name in profiles:
+                self.assertEqual(builder.matrix(name)['include'][0]['target'], target)
+        self.assertEqual({name for name, entry in devices.items() if entry.get('initramfs_only')},
+                         {'cmcc_fxm6000', 'star_sg651h', 'star_sg659hz', 'zte_g100s-17n3',
+                          'zte_g7611v2', 'zte_zxslc-sr7420', 'zte_f4610u', 'zte_f7610m0',
+                          'zte_f7610u'})
+
+    def test_zwrt_config_requires_pon_and_wireless_support(self):
+        packages = ['kmod-zte-npu', 'kmod-zte-fnoffload', 'zte-core', 'kmod-zte-direct-ge',
+                    'kmod-zte-npu-pon', 'kmod-mt7915e', 'kmod-mt7916-firmware', 'zte-wlan-caldata']
+        settings = ['TARGET_zte', 'TARGET_zte_zx279133', 'TARGET_zte_zx279133_DEVICE_zte_g7615',
+                    'TARGET_ROOTFS_SQUASHFS', 'TARGET_ROOTFS_INITRAMFS', 'SIGN_FIRMWARE',
+                    'DOWNLOAD_CHECK_CERTIFICATE', 'USE_APK'] + ['PACKAGE_' + p for p in packages]
+        good = ''.join('CONFIG_' + setting + '=y\n' for setting in settings)
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / '.config'
+            path.write_text(good)
+            builder.check_config('zte_g7615', path)
+            for setting in ['PACKAGE_kmod-zte-npu-pon', 'PACKAGE_kmod-mt7915e',
+                            'PACKAGE_zte-wlan-caldata', 'TARGET_ROOTFS_INITRAMFS']:
+                path.write_text(good.replace('CONFIG_' + setting + '=y', ''))
+                with self.subTest(setting=setting), self.assertRaisesRegex(ValueError, setting):
+                    builder.check_config('zte_g7615', path)
 
     def test_unknown_device_is_rejected(self):
         for name in ['tr3000-v2', '../ax3000t', 'all; echo unsafe']:
@@ -88,6 +124,23 @@ class ImageTests(unittest.TestCase):
         self.info['profiles']['cudy_tr1200-v1']['images'][0]['type'] = 'initramfs'
         self.write_info()
         with self.assertRaises(ValueError): builder.check_images('tr1200', self.output)
+
+    def test_ram_boot_profile_rejects_missing_or_flash_images(self):
+        profile = self.info['profiles'].pop('cudy_tr1200-v1')
+        name = 'zte_f4610u'
+        self.info.update(target='zx279131/generic', profiles={name: profile})
+        image = profile['images'][0]
+        dest = name + '-initramfs.bin'
+        (self.output / image['name']).rename(self.output / dest)
+        image.update(name=dest, type='kernel', filesystem='initramfs')
+        self.write_info()
+        builder.check_images(name, self.output)
+        for images in [[], [dict(image, filesystem='squashfs')],
+                       [image, dict(image, type='sysupgrade')], [dict(image, size=0)]]:
+            profile['images'] = images
+            self.write_info()
+            with self.subTest(images=images), self.assertRaises(ValueError):
+                builder.check_images(name, self.output)
 
     def test_corrupted_image_is_rejected(self):
         self.write_info()
