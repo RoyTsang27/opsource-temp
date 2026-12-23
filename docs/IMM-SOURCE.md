@@ -9,6 +9,23 @@ history is separate from the OpenWrt-based
 The branch was first published in [`RoyTsang27/op-source`](https://github.com/RoyTsang27/op-source/tree/imm).
 Updates are published on the [`imm` branch of RoyTsang27/opsource-temp](https://github.com/RoyTsang27/opsource-temp/tree/imm).
 
+## Linux 6.18.71 update, 2026-12-23
+
+The shared kernel and device manifest use Linux 6.18.71. The updated
+`SUBARCH` patch preserves the kernel's new `PYTHONDONTWRITEBYTECODE` export.
+[Kernel.org checksums](https://cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc).
+
+The Filogic and Airoha patch stacks applied without fuzz. Checks covered
+five Filogic and 26 Airoha device trees, wireless compatibility and signed
+tcboot image packaging with fixture payloads. The ZTE SK-D840N and SG350H
+profiles still use the external ZX279133 kernel at 6.18.60. Both device
+trees compiled with the vendor bindings.
+
+Raspberry Pi builds remain outside this update. The `bcm27xx` GPIO alias
+and BCM2835 MMC patches need changes for 6.18.71. Full firmware builds and
+hardware boot remain unverified.
+[Validation record](validation/imm-kernel-6.18.71.json).
+
 ## Linux 6.18.70 update, 2026-12-21
 
 The shared kernel and device-build manifest pin Linux 6.18.70 and the
@@ -219,7 +236,7 @@ make -j2 V=s
 
 ## Validation
 
-See [the current validation record](validation/imm-kernel-6.18.70.json)
+See [the current validation record](validation/imm-kernel-6.18.71.json)
 for the kernel-source checksums, per-platform patch results and wireless
 checks. The [initial 6.18.64 record](validation/imm-kernel-6.18.64.json)
 records the branch's creation. Patches are applied in build-system order

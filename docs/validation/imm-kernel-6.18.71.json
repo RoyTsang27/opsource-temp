@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-23",
+  "imm_base": "328f258947099f06c76c063b739daa726a33ae74",
+  "kernel": {
+    "version": "6.18.71",
+    "sha256": "d11c81147c62c5e79497a5b21c53e157cc76ffca768b677f52d8433664896536",
+    "archive_url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.71.tar.xz",
+    "checksum_source": "https://cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc",
+    "archive_sha256_verified": true,
+    "patch_application_fuzz": 0,
+    "targets": {
+      "mediatek": {
+        "generic_patches": 587,
+        "target_patches": 146,
+        "status": "passed"
+      },
+      "airoha": {
+        "generic_patches": 587,
+        "target_patches": 180,
+        "status": "passed"
+      }
+    }
+  },
+  "target_versions": [
+    {
+      "target": "mediatek/filogic",
+      "kernel": "6.18.71"
+    },
+    {
+      "target": "airoha/an7581",
+      "kernel": "6.18.71"
+    },
+    {
+      "target": "airoha/an7583",
+      "kernel": "6.18.71"
+    },
+    {
+      "target": "airoha/en7523",
+      "kernel": "6.18.71"
+    }
+  ],
+  "external_kernel": {
+    "target": "zte/zx279133",
+    "kernel": "6.18.60",
+    "profiles": [
+      "sk-d840n",
+      "sg350h"
+    ],
+    "stable_increment_checksums_verified": 22,
+    "device_trees_compiled": 2
+  },
+  "wireless": {
+    "mac80211_patches": 405,
+    "patch_application_fuzz": 0,
+    "compiled_probes": [
+      "WEXT declaration and disabled stub on AArch64 and MIPS",
+      "sysfs namespace callback on AArch64 and MIPS"
+    ]
+  },
+  "device_packaging": {
+    "device_trees_compiled": {
+      "filogic": 5,
+      "airoha": 26
+    },
+    "checks": [
+      "rootfs ubiblock arguments survive the exact failing U-Boot command line",
+      "MD and TF partition bounds and distinct USB settings verified",
+      "real factory recipes retain 8 MiB FIT prefix, 2 KiB VID and volume IDs 0/1/2",
+      "both factory images passed the build-time EOF/UBI checker",
+      "both sysupgrade archives match their FIT and SquashFS payloads",
+      "both sysupgrade metadata records support both tcboot models",
+      "both sysupgrade signatures verified with native fwtool, ucert and usign"
+    ]
+  },
+  "tests": {
+    "passed": 82,
+    "skipped": 1
+  },
+  "limits": [
+    "The bcm27xx GPIO and MMC patches need a separate refresh for Linux 6.18.71.",
+    "Packaging used fixture payloads. Full firmware builds and hardware boot remain unverified."
+  ]
+}
