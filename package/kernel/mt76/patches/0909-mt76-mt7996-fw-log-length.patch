@@ -1,0 +1,53 @@
+From d605c024dbb7b68e37543a108cefcd5073f4f8fa Mon Sep 17 00:00:00 2001
+From: Yanghan Ye <yyh94306@gmail.com>
+Date: Thu, 10 Dec 2026 17:50:11 -0800
+Subject: [PATCH] wifi: mt76: mt7996: bound short firmware log events before
+ parsing
+
+mt7996_mcu_rx_log_message() only validates sizeof(*rxd) + 4 + sizeof(*tlv)
+for unified firmware log events, then advances four more bytes past the
+TLV header when computing data and len. A truncated event between those
+two lengths yields a negative len passed to %.*s and
+mt7996_debugfs_rx_log(). Likewise, mt7996_debugfs_rx_log() reads a 4-byte
+magic without checking len >= sizeof(u32).
+
+Validate the full 4-byte post-TLV offset, and check len < (int)sizeof(u32)
+before reading FW_BIN_LOG_MAGIC.
+
+Fixes: c88f880c6430 ("wifi: mt76: mt7996: validate firmware event lengths before parsing")
+Fixes: 98686cd21624 ("wifi: mt76: mt7996: add driver for MediaTek Wi-Fi 7 (802.11be) devices")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+Link: https://patch.msgid.link/20261211015011.2959371-1-yyh94306@gmail.com
+Signed-off-by: Felix Fietkau <nbd@nbd.name>
+---
+ mt7996/debugfs.c | 2 +-
+ mt7996/mcu.c     | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/mt7996/debugfs.c b/mt7996/debugfs.c
+index a39ceba9..30197269 100644
+--- a/mt7996/debugfs.c
++++ b/mt7996/debugfs.c
+@@ -1036,7 +1036,7 @@ void mt7996_debugfs_rx_fw_monitor(struct mt7996_dev *dev, const void *data, int
+ 
+ bool mt7996_debugfs_rx_log(struct mt7996_dev *dev, const void *data, int len)
+ {
+-	if (get_unaligned_le32(data) != FW_BIN_LOG_MAGIC)
++	if (len < (int)sizeof(u32) || get_unaligned_le32(data) != FW_BIN_LOG_MAGIC)
+ 		return false;
+ 
+ 	if (dev->relay_fwlog)
+diff --git a/mt7996/mcu.c b/mt7996/mcu.c
+index 73d107db..8a4e70a8 100644
+--- a/mt7996/mcu.c
++++ b/mt7996/mcu.c
+@@ -696,7 +696,7 @@ mt7996_mcu_rx_log_message(struct mt7996_dev *dev, struct sk_buff *skb)
+ 		goto out;
+ 	}
+ 
+-	if (skb->len < sizeof(*rxd) + 4 + sizeof(*tlv))
++	if (skb->len < sizeof(*rxd) + 4 + sizeof(*tlv) + 4)
+ 		return;
+ 
+ 	tlv = (struct tlv *)((char *)&rxd[1] + 4);
